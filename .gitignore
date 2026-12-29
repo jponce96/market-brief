@@ -1,0 +1,24 @@
+# Secretos: contraseña del mail, IDs y URLs privadas. Nunca se suben.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Contenido del día: el repositorio es público y esto no tiene que salir.
+data/*
+!data/market_data.json
+audio/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/
+.idea/

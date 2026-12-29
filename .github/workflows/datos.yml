@@ -36,3 +36,8 @@ jobs:
           git add data/market_data.json
           git diff --staged --quiet || git commit -m "datos de mercado $(date +%F)"
           git push
+
+      # Va al final a propósito: los datos ya quedaron guardados y el informe
+      # sale igual. Si falta alguno, la corrida queda en rojo y GitHub avisa.
+      - name: Avisar si falta algún dato
+        run: python scripts/bajar_datos.py --verificar

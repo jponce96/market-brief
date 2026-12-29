@@ -5,7 +5,7 @@ Todo corre en los servidores de GitHub, gratis y sin depender de que tu computad
 ## Cómo funciona
 
 ```
-06:15 ART   GitHub Actions   baja cierres con yfinance y los guarda en data/market_data.json
+06:15 ART   GitHub Actions   baja cierres (Yahoo y BYMA) y los guarda en data/market_data.json
 07:00 ART   Claude           lee esos datos, investiga, publica el informe y escribe el guion en Drive
 07:20 ART   GitHub Actions   baja el guion, genera el MP3 y manda los mails
 ```
@@ -95,11 +95,18 @@ Cada uno se puede apagar desde `config.json` con `adjuntar_pdf`, `adjuntar_html`
 
 **La planilla publicada es accesible para quien tenga la URL.** Por eso la URL va como Secret y no escrita en el código. Es razonable para una lista personal; si en algún momento la lista crece o incluye direcciones de terceros que prefieras no exponer, se cambia por una cuenta de servicio de Google y la planilla vuelve a ser privada. Son unos pasos más de configuración y el código cambia poco.
 
+**Los precios son siempre de ruedas terminadas.** A las 6:15 Europa ya está operando, y las materias primas, las monedas y las cripto también. El script descarta el precio del día en curso y se queda con el último cierre completo. El horario de cierre de cada mercado está en `config.json`, en `cierres`.
+
+**Si falta un dato, la corrida de datos queda en rojo.** Pasa cuando una fuente no responde o cuando no actualiza hace más de cinco ruedas (`max_ruedas_atraso`). Los demás precios se guardan igual y el informe sale; el error sirve para que GitHub te avise.
+
+**El Merval sale de BYMA.** El 19/10/2026 MSCI reemplazó a S&P como administrador y el índice arrancó de nuevo en base 100.000. Yahoo dejó de actualizarlo ese día. Para que la variación anual tenga sentido, los cierres anteriores se llevan a la escala nueva.
+
 ## Correr las piezas a mano
 
 ```bash
 pip install -r requirements.txt
 python scripts/bajar_datos.py
+python scripts/bajar_datos.py --verificar  # falla si falta algún dato
 python scripts/bajar_material.py
 python scripts/bajar_material.py --listar  # muestra qué archivos ve en la carpeta
 python scripts/armar_pdf.py

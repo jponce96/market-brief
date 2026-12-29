@@ -36,7 +36,7 @@
         "FTSE 100": "^FTSE",
         "Nikkei 225": "^N225",
         "Hang Seng": "^HSI",
-        "S&P Merval": "^MERV"
+        "MSCI Merval": "^MERV"
       },
       "Tasas US": {
         "Treasury 13 semanas": "^IRX",
@@ -63,6 +63,23 @@
         "Ether": "ETH-USD"
       }
     },
-    "tickers_como_tasa": ["^IRX", "^FVX", "^TNX", "^TYX"]
+    "tickers_como_tasa": ["^IRX", "^FVX", "^TNX", "^TYX"],
+
+    "_nota_cierres": "Hora local a la que la rueda ya se considera cerrada, con margen. Antes de esa hora, el precio del día se descarta por ser de media rueda.",
+    "cierre_por_defecto": ["America/New_York", "18:00"],
+    "cierres": {
+      "^STOXX": ["Europe/Berlin", "18:30"],
+      "^GDAXI": ["Europe/Berlin", "18:30"],
+      "^FTSE": ["Europe/London", "17:30"],
+      "^N225": ["Asia/Tokyo", "16:00"],
+      "^HSI": ["Asia/Hong_Kong", "16:45"],
+      "^MERV": ["America/Argentina/Buenos_Aires", "18:00"],
+      "BTC-USD": ["UTC", "23:59"],
+      "ETH-USD": ["UTC", "23:59"]
+    },
+    "indices_byma": {"^MERV": "M"},
+    "_nota_empalmes": "El 19/10/2026 MSCI reemplazó a S&P y el Merval arrancó de nuevo en base 100.000. Los cierres hasta esa fecha se llevan a la escala nueva.",
+    "empalmes": {"^MERV": {"ultimo_dia_escala_vieja": "2026-10-16", "nivel_nuevo": 100000}},
+    "max_ruedas_atraso": 5
   }
 }
