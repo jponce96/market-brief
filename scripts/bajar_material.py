@@ -7,8 +7,11 @@ identificadores de los archivos del día.
 
 Se buscan dos archivos con la fecha en el nombre:
 
-    informe-AAAA-MM-DD.html
+    contenido-AAAA-MM-DD.json
     guion-AAAA-MM-DD.txt
+
+Si no está el contenido pero sí informe-AAAA-MM-DD.html, el formato anterior,
+usa ese: así un día con el formato viejo no se queda sin adjuntos.
 
 Si los de hoy no están todavía, el script se detiene en lugar de mandar
 material viejo.
@@ -20,6 +23,7 @@ material viejo.
 from __future__ import annotations
 
 import html as html_lib
+import json
 import re
 import sys
 import urllib.error
@@ -31,6 +35,7 @@ from comun import ARCHIVO_GUION, DIR_DATOS, asegurar_carpetas, log, morir, secre
 LISTADO = "https://drive.google.com/embeddedfolderview?id={folder_id}#list"
 DESCARGA = "https://drive.google.com/uc?export=download&id={file_id}"
 ARCHIVO_HTML = DIR_DATOS / "informe.html"
+ARCHIVO_CONTENIDO = DIR_DATOS / "contenido.json"
 
 MINIMO_PALABRAS_GUION = 200
 MINIMO_BYTES_INFORME = 2000
@@ -99,7 +104,21 @@ def main() -> None:
     ARCHIVO_GUION.write_text(texto, encoding="utf-8")
     log(f"Guion: {nombre}, {palabras} palabras (unos {palabras / 150:.0f} minutos)")
 
-    # ---- informe --------------------------------------------------------
+    # ---- contenido del informe -------------------------------------------
+    encontrado = buscar(archivos, "contenido", ".json")
+    if encontrado:
+        nombre, fid = encontrado
+        crudo = _pedir(DESCARGA.format(file_id=fid))
+        try:
+            json.loads(crudo.decode("utf-8-sig"))
+        except ValueError as e:
+            log(f"{nombre} no es un JSON válido ({e}). Busco el formato anterior.")
+        else:
+            ARCHIVO_CONTENIDO.write_bytes(crudo)
+            log(f"Contenido: {nombre}, {len(crudo) / 1024:.0f} KB")
+            return
+
+    # ---- informe ya armado (formato anterior) -----------------------------
     encontrado = buscar(archivos, "informe", ".html")
     if not encontrado:
         log("No está el informe de hoy. Sigo igual: el mail va con el link y el audio.")

@@ -42,6 +42,11 @@ jobs:
           DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
         run: python scripts/bajar_material.py
 
+      # Si el contenido viene mal, el mail sale igual con el link y el audio.
+      - name: Armar el informe con la plantilla
+        continue-on-error: true
+        run: python scripts/armar_informe.py
+
       - name: Convertir el informe a PDF
         run: python scripts/armar_pdf.py
 

@@ -43,9 +43,11 @@ Para que GitHub pueda leerla: **Archivo → Compartir → Publicar en la web →
 La carpeta *Informe de mercados* tiene que quedar compartida como **cualquier persona con el enlace puede ver**. Cada mañana Claude deja ahí dos archivos con la fecha en el nombre:
 
 ```
-informe-AAAA-MM-DD.html
+contenido-AAAA-MM-DD.json
 guion-AAAA-MM-DD.txt
 ```
+
+El contenido es solo texto con una estructura fija, explicada en `plantilla/CONTENIDO.md`. El diseño está en `plantilla/informe.html`, y `scripts/armar_informe.py` junta las dos cosas con los cierres del día. Claude usa ese mismo script para la página, así que el link y el adjunto son iguales.
 
 La corrida lee el listado de la carpeta, busca los de hoy y los descarga. Si los de hoy no están, se detiene en vez de mandarte el material de ayer. Copiá el ID de la carpeta: es lo que va después de `/folders/` en su dirección.
 
@@ -77,8 +79,8 @@ Si algo falla, el log de cada paso dice exactamente qué pasó.
 
 Tres archivos, además del link:
 
-- **El PDF del informe.** Se arma en la corrida con el Chrome que ya traen las máquinas de GitHub, así que no hay nada que instalar. Es la copia para leer cualquier día, en cualquier dispositivo, y la que queda archivada en tu casilla.
-- **El HTML del informe.** El mismo contenido pero conservando los gráficos interactivos, que en PDF quedan como imagen fija. Se abre con doble clic en cualquier navegador.
+- **El PDF del informe.** Versión simple para leer o archivar: titular, tablero, todas las noticias en texto y, al final, datos a seguir, calendario y tesis. Sin gráficos. Se arma en la corrida con el Chrome que ya traen las máquinas de GitHub.
+- **El HTML del informe.** La misma página del link, con las tarjetas desplegables y los gráficos. Se abre con doble clic en cualquier navegador.
 - **El MP3 del episodio**, si la corrida lo generó.
 
 Cada uno se puede apagar desde `config.json` con `adjuntar_pdf`, `adjuntar_html` y `adjuntar_audio`. Si entre los tres pasan el límite de 20 MB, el que sobra queda afuera y el mail sale igual: el log dice cuál fue.
@@ -109,6 +111,7 @@ python scripts/bajar_datos.py
 python scripts/bajar_datos.py --verificar  # falla si falta algún dato
 python scripts/bajar_material.py
 python scripts/bajar_material.py --listar  # muestra qué archivos ve en la carpeta
+python scripts/armar_informe.py
 python scripts/armar_pdf.py
 python scripts/generar_audio.py            # edge-tts, con Piper de respaldo
 python scripts/generar_audio.py --voces    # lista las voces en inglés
