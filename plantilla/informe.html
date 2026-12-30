@@ -26,7 +26,7 @@ summary{cursor:pointer;list-style:none;position:relative}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:18px;top:22px;width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
 details[open]>summary::after{transform:rotate(-135deg);top:27px}
-summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#ix-graf:focus-visible,summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .panel,.card,.lateral{background:var(--surface);border:1px solid var(--rule)}
 .panel{margin-top:24px}
 .panel>summary,.franja>summary{padding:14px 48px 14px 18px;font-weight:600}
@@ -44,6 +44,22 @@ thead th{border-top:0;font-size:13px;color:var(--muted);font-weight:600}
 td{font-variant-numeric:tabular-nums}
 .grupo th{background:var(--accent-soft);color:var(--ink-2);font-size:13px;text-align:left}
 .up{color:var(--up)}.down{color:var(--down)}
+.botones{display:flex;flex-wrap:wrap;gap:4px}
+.botones button{min-height:36px;padding:0 10px;border:1px solid var(--rule);font-size:13px}
+.botones button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+#ix-lista{padding-top:14px}
+.ix-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin:14px 0 8px}
+#ix-valor{margin:0;font-size:14px;color:var(--ink-2)}
+#ix-valor b{font-size:22px;color:var(--ink);margin-right:8px}
+#ix-graf{position:relative;height:300px;touch-action:pan-y;cursor:crosshair}
+#ix-graf svg{display:block;width:100%;height:100%;overflow:visible}
+#ix-graf text{font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
+#ix-graf .guia{stroke:var(--rule);stroke-width:1}
+#ix-graf .cruz{stroke:var(--rule-strong);stroke-width:1}
+#ix-graf .serie{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+#ix-graf circle{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+#ix-globo{position:absolute;top:0;margin:0;padding:6px 10px;background:var(--surface);border:1px solid var(--rule-strong);font-size:13px;line-height:1.4;color:var(--ink-2);white-space:nowrap;pointer-events:none}
+#ix-globo b{display:block;font-size:15px;color:var(--ink)}
 .cuerpo-pagina{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}
 .barra{display:flex;justify-content:flex-end}
 .barra button{color:var(--accent)}
@@ -83,7 +99,7 @@ footer ul{padding-left:18px;margin:6px 0}
  .franja[open]>summary{display:none}
  .franja[open] section:first-of-type{border-top:0}
 }
-@media (max-width:600px){table{font-size:13px}th,td{padding:7px 4px}td:first-child{white-space:normal}.hoja{padding-inline:10px}}
+@media (max-width:600px){table{font-size:13px}th,td{padding:7px 4px}td:first-child{white-space:normal}.hoja{padding-inline:10px}#ix-rangos{display:grid;grid-template-columns:repeat(8,1fr);width:100%}#ix-rangos button{padding:0}#ix-graf{height:250px}}
 </style>
 </head>
 <body>
@@ -103,7 +119,12 @@ footer ul{padding-left:18px;margin:6px 0}
 </div>
 <div class="hoja" id="hoja-tablero" role="tabpanel" aria-labelledby="tab-tablero">{{TABLERO}}</div>
 <div class="hoja" id="hoja-curvas" role="tabpanel" aria-labelledby="tab-curvas" hidden></div>
-<div class="hoja" id="hoja-indices" role="tabpanel" aria-labelledby="tab-indices" hidden></div>
+<div class="hoja" id="hoja-indices" role="tabpanel" aria-labelledby="tab-indices" hidden>
+<div class="botones" id="ix-lista" role="group" aria-label="Index"></div>
+<div class="ix-cab"><p id="ix-valor"></p><div class="botones" id="ix-rangos" role="group" aria-label="Period"></div></div>
+<div id="ix-graf" tabindex="0" role="img"><svg aria-hidden="true"></svg><p id="ix-globo" hidden></p></div>
+<p class="nota" id="ix-desc"></p>
+</div>
 </details>
 <div class="cuerpo-pagina">
 <aside class="lateral"><details class="franja" id="franja" open>
@@ -118,6 +139,7 @@ footer ul{padding-left:18px;margin:6px 0}
 </div>
 <footer>{{PIE}}</footer>
 </div>
+<script type="application/json" id="ix-datos">{{INDICES}}</script>
 <script>
 {
   const cards=[...document.querySelectorAll('.card')], boton=document.getElementById('expandir');
@@ -133,6 +155,66 @@ footer ul{padding-left:18px;margin:6px 0}
     o.setAttribute('aria-selected',o===t);
     document.getElementById(o.getAttribute('aria-controls')).hidden=o!==t;
   })));
+  const datos=JSON.parse(document.getElementById('ix-datos').textContent);
+  if(datos.length){
+    const $=id=>document.getElementById(id), DIA=864e5, graf=$('ix-graf'), svg=graf.querySelector('svg');
+    const num=(v,d=v<1000?2:0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+    const fecha=(t,o)=>new Date(t).toLocaleDateString('en-US',{timeZone:'UTC',...o});
+    const larga=t=>fecha(t,{month:'short',day:'numeric',year:'numeric'});
+    datos.forEach(s=>{let t=Date.parse(s.d);s.f=[t,...s.p.map(p=>t+=p*DIA)]});
+    const atras=(t,m)=>{const d=new Date(t),dia=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-m);
+      d.setUTCDate(Math.min(dia,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));return +d};
+    const RANGOS={'1W':t=>t-7*DIA,'1M':t=>atras(t,1),'3M':t=>atras(t,3),'6M':t=>atras(t,6),
+      YTD:t=>Date.UTC(new Date(t).getUTCFullYear(),0,0),'1Y':t=>atras(t,12),'3Y':t=>atras(t,36),'5Y':t=>atras(t,60)};
+    let cual=0, rango='1Y', vista=null;
+    const boton=(caja,texto,accion)=>{const b=document.createElement('button');b.type='button';b.textContent=texto;
+      b.addEventListener('click',()=>{accion();dibujar()});caja.append(b)};
+    datos.forEach((s,i)=>boton($('ix-lista'),s.n,()=>cual=i));
+    Object.keys(RANGOS).forEach(r=>boton($('ix-rangos'),r,()=>rango=r));
+    const pasos=(a,b)=>{const bruto=(b-a)/4,m=10**Math.floor(Math.log10(bruto)),paso=[1,2,2.5,5,10].map(k=>k*m).find(p=>p>=bruto);
+      const r=[];for(let v=Math.ceil(a/paso)*paso+0;v<=b+paso/1e6;v+=paso)r.push(v||0);return [r,Math.max(0,-Math.floor(Math.log10(paso)+1e-9)+(paso/m==2.5?1:0))]};
+    const dibujar=()=>{
+      const s=datos[cual], fin=s.f.at(-1), desde=RANGOS[rango](fin);
+      [...$('ix-lista').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cual));
+      [...$('ix-rangos').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===rango));
+      // Se parte del último cierre en o antes del inicio, para que la variación sea la del período entero.
+      const i0=Math.max(0,s.f.findLastIndex(t=>t<=desde)), f=s.f.slice(i0), v=s.v.slice(i0), cambio=(v.at(-1)/v[0]-1)*100;
+      const pct=(cambio<0?'−':'+')+num(Math.abs(cambio),Math.abs(cambio)<1000?1:0)+'%';
+      const val=$('ix-valor'), b=document.createElement('b'), c=document.createElement('span');
+      b.textContent=num(v.at(-1)); c.textContent=pct; c.className=cambio<0?'down':'up';
+      val.replaceChildren(b,c,` since ${larga(f[0])} · close of ${larga(fin)}`);
+      $('ix-desc').textContent=s.t;
+      graf.setAttribute('aria-label',`${s.n}, ${rango}: ${num(v.at(-1))}, ${pct} since ${larga(f[0])}. High ${num(Math.max(...v))}, low ${num(Math.min(...v))}. Use the arrow keys to read each close.`);
+      const W=graf.clientWidth, H=graf.clientHeight; vista=null; $('ix-globo').hidden=true;
+      if(!W)return;
+      const min=Math.min(...v), max=Math.max(...v), aire=(max-min||max*.01)*.06, lo=min-aire, hi=max+aire;
+      const [ys,dec]=pasos(lo,hi), izq=Math.max(...ys.map(y=>num(y,dec).length))*7+10, der=8, abajo=H-24;
+      const X=t=>izq+(t-f[0])/(f.at(-1)-f[0])*(W-izq-der), Y=n=>8+(hi-n)/(hi-lo)*(abajo-8);
+      const largo=(f.at(-1)-f[0])/DIA, cant=Math.max(2,Math.min(6,Math.floor((W-izq)/90),f.length-1));
+      const op=largo>1000?{year:'numeric',month:'short'}:largo>200?{month:'short',year:'2-digit'}:{month:'short',day:'numeric'};
+      let h=ys.map(y=>`<line class="guia" x1="${izq}" x2="${W-der}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${izq-8}" y="${Y(y)+4}" text-anchor="end">${num(y,dec)}</text>`).join('');
+      for(let k=0;k<=cant;k++){const j=Math.round(k*(f.length-1)/cant);
+        h+=`<text x="${X(f[j])}" y="${H-4}" text-anchor="${k?k==cant?'end':'middle':'start'}">${fecha(f[j],op)}</text>`}
+      h+=`<polyline class="serie" points="${f.map((t,j)=>X(t).toFixed(1)+','+Y(v[j]).toFixed(1)).join(' ')}"/><g id="ix-marca" visibility="hidden"><line class="cruz" y1="8" y2="${abajo}"/><circle r="5"/></g>`;
+      svg.innerHTML=h; vista={f,v,X,Y,W,j:f.length-1};
+    };
+    const marcar=j=>{
+      const {f,v,X,Y,W}=vista, x=X(f[j]), g=$('ix-marca'), globo=$('ix-globo'); vista.j=j;
+      g.setAttribute('visibility','visible'); g.firstChild.setAttribute('x1',x); g.firstChild.setAttribute('x2',x);
+      g.lastChild.setAttribute('cx',x); g.lastChild.setAttribute('cy',Y(v[j]));
+      const b=document.createElement('b'); b.textContent=num(v[j],2); globo.replaceChildren(b,larga(f[j])); globo.hidden=false;
+      globo.style.left=(x+12+globo.offsetWidth>W?x-12-globo.offsetWidth:x+12)+'px';
+    };
+    const soltar=()=>{if(vista){$('ix-marca').setAttribute('visibility','hidden');$('ix-globo').hidden=true}};
+    const mover=e=>{if(!vista)return;const x=e.clientX-graf.getBoundingClientRect().left,{f,X}=vista;
+      let a=0,b=f.length-1;while(b-a>1){const m=a+b>>1;X(f[m])<x?a=m:b=m}marcar(x-X(f[a])<X(f[b])-x?a:b)};
+    graf.addEventListener('pointermove',mover); graf.addEventListener('pointerdown',mover);
+    graf.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')soltar()}); graf.addEventListener('blur',soltar);
+    graf.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||!vista)return;e.preventDefault();
+      marcar(Math.max(0,Math.min(vista.f.length-1,$('ix-globo').hidden?vista.j:vista.j+d)))});
+    let ancho=0; new ResizeObserver(()=>{if(graf.clientWidth!==ancho){ancho=graf.clientWidth;dibujar()}}).observe(graf);
+    $('tab-indices').hidden=false; dibujar();
+  }
   addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
 }
 </script>

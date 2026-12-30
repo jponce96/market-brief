@@ -13,7 +13,7 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
-from comun import ARCHIVO_DATOS, DIR_DATOS
+from comun import ARCHIVO_DATOS, ARCHIVO_HISTORICO, DIR_DATOS
 
 ARCHIVO_CONTENIDO = DIR_DATOS / "contenido.json"
 MAX_BYTES = 80_000
@@ -47,6 +47,15 @@ def leer_datos() -> dict:
         return leer_json(ARCHIVO_DATOS)
     except (OSError, ValueError):
         return {"filas": []}
+
+
+def leer_historico() -> dict:
+    """Los índices del gráfico que tienen datos. Vacío si no hay archivo: la pestaña no aparece."""
+    try:
+        indices = leer_json(ARCHIVO_HISTORICO)["indices"]
+        return {k: i for k, i in indices.items() if len(i["fechas"]) > 1 and len(i["fechas"]) == len(i["cierres"])}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
 
 
 def _dia(texto) -> date | None:
@@ -165,6 +174,8 @@ def revisar(c: dict, hoy: date | None = None) -> tuple[dict, list[str]]:
             faltan.append("variacion numérica con unidad 'bp' o '%'")
         if faltan:
             malos.append(f"datos_a_seguir {i}: falta {', '.join(faltan)}")
+        elif d.get("contra") is not None and (not isinstance(d["contra"], str) or len(d["contra"]) > 20):
+            malos.append(f"datos_a_seguir {i}: contra tiene que ser un texto de hasta 20 caracteres")
         else:
             r["datos_a_seguir"].append(d)
     if not 6 <= len(r["datos_a_seguir"]) <= 8:
@@ -253,7 +264,7 @@ def tabla_cierres(filas: list[dict]) -> str:
             partes.append(f"<tr><td>{nombre}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>no data</td></tr>")
             continue
         tasa = f.get("unidad") == "tasa"
-        ultimo = f"{f['ultimo']:.3f}%" if tasa else f"{f['ultimo']:,.2f}"
+        ultimo = f"{f['ultimo']:.3f}%" if tasa else f"{f['ultimo']:,.{4 if f['ultimo'] < 10 else 2}f}"
         cierre = _dia(f["fecha_cierre"])
         partes.append(
             f"<tr><td>{nombre}</td><td>{ultimo}</td><td>{_variacion(f.get('var_dia'), tasa)}</td>"
@@ -289,12 +300,13 @@ def tablero(c: dict, datos: dict) -> str:
     return "".join(partes) or "<p>No closing data available today.</p>"
 
 
-def flecha(d: dict) -> str:
+def flecha(d: dict, bp: str = "") -> str:
     v = d["variacion"]
     signo = "▲" if v > 0 else "▼" if v < 0 else "="
-    numero = f"{abs(v):g}" if d["unidad"] == "bp" else f"{abs(v):.2f}%"
+    numero = f"{abs(v):g}{bp}" if d["unidad"] == "bp" else f"{abs(v):.2f}%"
+    contra = f" {esc(d['contra'])}" if d.get("contra") else ""
     clase = "" if d["unidad"] == "bp" or not v else "up" if v > 0 else "down"
-    return f'<small class="{clase}">{signo}{numero}</small>'
+    return f'<small class="{clase}">{signo}{numero}{contra}</small>'
 
 
 def faltantes(c: dict) -> str:

@@ -11,6 +11,7 @@ No necesita instalar nada.
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from datetime import date
@@ -107,7 +108,18 @@ def lateral(c: dict) -> str:
     return "".join(partes)
 
 
-def armar(c: dict, datos: dict) -> str:
+def indices(historico: dict) -> str:
+    """El histórico en JSON compacto: primera fecha y, después, cuántos días pasan entre cierres."""
+    series = []
+    for i in historico.values():
+        dias = [date.fromisoformat(f).toordinal() for f in i["fechas"]]
+        series.append({"n": i["nombre"], "t": i["descripcion"], "d": i["fechas"][0],
+                       "p": [b - a for a, b in zip(dias, dias[1:])], "v": i["cierres"]})
+    # Dentro de <script> no se escapan entidades: alcanza con que no aparezca "<".
+    return json.dumps(series, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
+def armar(c: dict, datos: dict, historico: dict) -> str:
     generado = str(datos.get("generado_utc", ""))
     piezas = {
         "FECHA": con.fecha_larga(c["fecha"]),
@@ -116,6 +128,7 @@ def armar(c: dict, datos: dict) -> str:
         "AVISO": f'<p class="aviso" role="note">{con.texto(c["aviso_datos"])}</p>' if c["aviso_datos"] else "",
         "PANEL_NOTA": "Last completed closes",
         "TABLERO": con.tablero(c, datos),
+        "INDICES": indices(historico),
         "LATERAL": lateral(c),
         "TARJETAS": "".join(tarjeta(b, i == 0) for i, b in enumerate(c["bloques"])),
         "PIE": con.faltantes(c)
@@ -147,7 +160,7 @@ def main() -> None:
     if problemas and estricto:
         morir(f"{len(problemas)} problemas en el contenido. Corregilos y volvé a correr.")
 
-    destino.write_text(armar(c, con.leer_datos()), encoding="utf-8")
+    destino.write_text(armar(c, con.leer_datos(), con.leer_historico()), encoding="utf-8")
     log(f"Informe armado: {destino} ({destino.stat().st_size / 1024:.0f} KB, {len(c['bloques'])} noticias)")
 
 

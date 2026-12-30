@@ -5,7 +5,7 @@ Todo corre en los servidores de GitHub, gratis y sin depender de que tu computad
 ## Cómo funciona
 
 ```
-06:15 ART   GitHub Actions   baja cierres (Yahoo y BYMA) y los guarda en data/market_data.json
+06:00 ART   GitHub Actions   baja cierres (Yahoo y BYMA) y cinco años de historia de los índices
 07:00 ART   Claude           lee esos datos, investiga, publica el informe y escribe el guion en Drive
 07:20 ART   GitHub Actions   baja el guion, genera el MP3 y manda los mails
 ```
@@ -69,7 +69,7 @@ La contraseña de aplicación no es la de tu cuenta: se genera en la configuraci
 
 En la pestaña **Actions** del repositorio, cada workflow tiene un botón *Run workflow* para correrlo a mano. El orden para probar es:
 
-1. *Datos de mercado* → tiene que aparecer `data/market_data.json` con los precios.
+1. *Datos de mercado* → tienen que aparecer `data/market_data.json` con los precios y `data/historico_indices.json` con cinco años de cierres de los índices. En los dos vale la misma regla: el último cierre con fecha anterior a hoy en Buenos Aires.
 2. *Audio y mail* con la opción **sin audio** tildada → llegan los mails solo con el link.
 3. *Audio y mail* completo → llega el mail con el MP3 adjunto.
 

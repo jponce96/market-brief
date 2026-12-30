@@ -20,6 +20,7 @@ DIR_DATOS = RAIZ / "data"
 DIR_AUDIO = RAIZ / "audio"
 
 ARCHIVO_DATOS = DIR_DATOS / "market_data.json"
+ARCHIVO_HISTORICO = DIR_DATOS / "historico_indices.json"
 ARCHIVO_GUION = DIR_DATOS / "guion.txt"
 
 

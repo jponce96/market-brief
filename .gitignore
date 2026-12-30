@@ -8,6 +8,7 @@
 # Contenido del día: el repositorio es público y esto no tiene que salir.
 data/*
 !data/market_data.json
+!data/historico_indices.json
 audio/
 
 # Python

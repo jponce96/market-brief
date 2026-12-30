@@ -65,19 +65,26 @@
     },
     "tickers_como_tasa": ["^IRX", "^FVX", "^TNX", "^TYX"],
 
-    "_nota_cierres": "Hora local a la que la rueda ya se considera cerrada, con margen. Antes de esa hora, el precio del día se descarta por ser de media rueda.",
-    "cierre_por_defecto": ["America/New_York", "18:00"],
-    "cierres": {
-      "^STOXX": ["Europe/Berlin", "18:30"],
-      "^GDAXI": ["Europe/Berlin", "18:30"],
-      "^FTSE": ["Europe/London", "17:30"],
-      "^N225": ["Asia/Tokyo", "16:00"],
-      "^HSI": ["Asia/Hong_Kong", "16:45"],
-      "^MERV": ["America/Argentina/Buenos_Aires", "18:00"],
-      "BTC-USD": ["UTC", "23:59"],
-      "ETH-USD": ["UTC", "23:59"]
+    "_nota_historico": "Índices del gráfico, en el orden de los botones. Las descripciones van en inglés, como el informe.",
+    "historico": {
+      "^GSPC": {"nombre": "S&P 500", "descripcion": "500 large US companies, weighted by market value."},
+      "^NDX": {"nombre": "Nasdaq 100", "descripcion": "The 100 largest non-financial companies listed on Nasdaq; heavy in technology."},
+      "^DJI": {"nombre": "Dow Jones", "descripcion": "30 large US companies, weighted by share price."},
+      "^RUT": {"nombre": "Russell 2000", "descripcion": "About 2,000 small US companies; sensitive to domestic growth and credit costs."},
+      "^VIX": {"nombre": "VIX", "descripcion": "Expected 30-day volatility of the S&P 500, implied by option prices."},
+      "^STOXX": {"nombre": "Stoxx 600", "descripcion": "600 companies of all sizes across 17 European countries."},
+      "^GDAXI": {"nombre": "DAX", "descripcion": "40 large German companies, with dividends reinvested."},
+      "^FTSE": {"nombre": "FTSE 100", "descripcion": "The 100 largest companies listed in London; high share of overseas revenue."},
+      "^N225": {"nombre": "Nikkei 225", "descripcion": "225 large Japanese companies, weighted by share price."},
+      "^HSI": {"nombre": "Hang Seng", "descripcion": "The main large companies listed in Hong Kong, many of them from mainland China."},
+      "^BVSP": {"nombre": "Bovespa", "descripcion": "The most traded companies in São Paulo, with dividends reinvested; in reais."},
+      "EEM": {"nombre": "MSCI EM (EEM)", "descripcion": "Price in dollars of EEM, the ETF that tracks the MSCI Emerging Markets index, not the index level."},
+      "^MERV": {"nombre": "MSCI Merval", "descripcion": "The most traded companies in Buenos Aires, in pesos. MSCI's series; it replaced the S&P Merval on October 19, 2026."},
+      "MERVAL_USD": {"nombre": "Merval in USD", "descripcion": "MSCI Merval divided by the CCL exchange rate, taken from Galicia's shares in Buenos Aires and New York."}
     },
+
     "indices_byma": {"^MERV": "M"},
+    "serie_larga": {"^MERV": "^768692-ARS-STRD"},
     "_nota_empalmes": "El 19/10/2026 MSCI reemplazó a S&P y el Merval arrancó de nuevo en base 100.000. Los cierres hasta esa fecha se llevan a la escala nueva.",
     "empalmes": {"^MERV": {"ultimo_dia_escala_vieja": "2026-10-16", "nivel_nuevo": 100000}},
     "max_ruedas_atraso": 5

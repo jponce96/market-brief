@@ -1,6 +1,6 @@
 name: Datos de mercado
 
-# Lo dispara cron-job.org a las 06:15 de Buenos Aires, de lunes a viernes.
+# Lo dispara cron-job.org a las 06:00 de Buenos Aires, de lunes a viernes.
 # No usa el horario propio de GitHub porque en cuentas gratuitas se atrasa
 # varias horas. También se puede correr a mano con "Run workflow".
 on:
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "market-brief-bot"
           git config user.email "actions@github.com"
-          git add data/market_data.json
+          git add data/market_data.json data/historico_indices.json
           git diff --staged --quiet || git commit -m "datos de mercado $(date +%F)"
           git push
 

@@ -27,7 +27,7 @@ python scripts/armar_informe.py --estricto contenido-AAAA-MM-DD.json informe.htm
 
 **Cada gráfico:** `tipo` (`barras` o `linea`), `titulo`, `unidad` (por ejemplo `%`), `datos` (lista de `etiqueta` y `valor` numérico), `fuente` y `nota` (opcional).
 
-**Cada dato a seguir:** `nombre`, `valor` (texto, como `"628 bp"`), `variacion` (número) y `unidad` de la variación: `bp` para tasas y riesgo país, `%` para precios.
+**Cada dato a seguir:** `nombre`, `valor` (texto, como `"628 bp"`), `variacion` (número) y `unidad` de la variación: `bp` para tasas y riesgo país, `%` para precios. La variación es la del día; si se compara contra otra cosa, va `contra`, corto y en inglés (por ejemplo `"vs Nov"`).
 
 **Cada evento:** `fecha`, `hora` (`HH:MM` de Buenos Aires; se omite si no tiene), `evento` e `importancia` (`alta`, `media` o `baja`).
 

@@ -83,7 +83,7 @@ def html_simple(c: dict, datos: dict) -> str:
     if c["datos_a_seguir"]:
         partes.append("<h2>Data to watch</h2>" + _tabla(
             ["Data", "Last", "Change"],
-            [[e(d["nombre"]), e(d["valor"]), con.flecha(d) + (" bp" if d["unidad"] == "bp" else "")]
+            [[e(d["nombre"]), e(d["valor"]), con.flecha(d, " bp")]
              for d in c["datos_a_seguir"]]))
     if c["calendario"]:
         nivel = {"alta": "High", "media": "Medium", "baja": "Low"}
