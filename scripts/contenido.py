@@ -13,7 +13,7 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
-from comun import ARCHIVO_DATOS, ARCHIVO_HISTORICO, DIR_DATOS
+from comun import ARCHIVO_DATOS, ARCHIVO_HISTORICO, DIR_CURVAS, DIR_DATOS
 
 ARCHIVO_CONTENIDO = DIR_DATOS / "contenido.json"
 MAX_BYTES = 80_000
@@ -56,6 +56,21 @@ def leer_historico() -> dict:
         return {k: i for k, i in indices.items() if len(i["fechas"]) > 1 and len(i["fechas"]) == len(i["cierres"])}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return {}
+
+
+def leer_curvas() -> list[dict]:
+    """Una curva por país, con su estado. Un archivo que falta o está roto no frena a los demás."""
+    try:
+        estados = leer_json(DIR_CURVAS / "estado.json")["paises"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    paises = []
+    for clave, estado in estados.items():
+        try:
+            paises.append({**leer_json(DIR_CURVAS / f"{clave}.json"), "estado": estado["estado"]})
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return paises
 
 
 def _dia(texto) -> date | None:

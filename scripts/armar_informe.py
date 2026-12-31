@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import contenido as con
@@ -115,11 +115,57 @@ def indices(historico: dict) -> str:
         dias = [date.fromisoformat(f).toordinal() for f in i["fechas"]]
         series.append({"n": i["nombre"], "t": i["descripcion"], "d": i["fechas"][0],
                        "p": [b - a for a, b in zip(dias, dias[1:])], "v": i["cierres"]})
+    return _json(series)
+
+
+def _json(x) -> str:
     # Dentro de <script> no se escapan entidades: alcanza con que no aparezca "<".
-    return json.dumps(series, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
-def armar(c: dict, datos: dict, historico: dict) -> str:
+def _fechas(series: list[dict], hoy: date) -> list[str]:
+    """La última curva y la del primer día con datos de cada uno de los 12 meses anteriores."""
+    con_datos = [set(s["dias"]) for s in series if s["dias"]]
+    if not con_datos:
+        return []
+    # Se prefieren los días en que están todas las series; si no hay ninguno, los que haya.
+    dias = sorted(d for d in (set.intersection(*con_datos) or set.union(*con_datos)) if d < hoy.isoformat())
+    if not dias:
+        return []
+    meses = {}
+    for d in dias:
+        meses.setdefault(d[:7], d)
+    n = hoy.year * 12 + hoy.month - 1
+    anteriores = (f"{m // 12}-{m % 12 + 1:02d}" for m in range(n - 1, n - 13, -1))
+    return [dias[-1]] + [meses[m] for m in anteriores if m in meses and meses[m] != dias[-1]]
+
+
+def curvas(paises: list[dict], hoy: date) -> str:
+    """Solo las fechas que se pueden mostrar, y un aviso por cada país atrasado o caído."""
+    salida = []
+    for p in paises:
+        tipos, ultimos = [], []
+        for t in p["tipos"]:
+            if fechas := _fechas(t["series"], hoy):
+                ultimos.append(date.fromisoformat(fechas[0]))
+                tipos.append({"n": t["nombre"], "x": t["x"], "y": t["y"], "s": [s["nombre"] for s in t["series"]],
+                              "c": [{"d": f, "p": [s["dias"].get(f, []) for s in t["series"]]} for f in fechas]})
+        if not tipos:
+            continue
+        ultimo = min(ultimos)
+        atraso = sum((ultimo + timedelta(i)).weekday() < 5 for i in range(1, (hoy - ultimo).days))
+        aviso = ""
+        if p["estado"] == "fallo":
+            aviso = f"The source could not be read today. Latest curve available: {con.fecha_corta(ultimo)}."
+        elif atraso > 2:
+            aviso = f"The source is publishing late. Latest curve available: {con.fecha_corta(ultimo)}."
+        elif p["estado"] == "incompleto":
+            aviso = "Some bonds have no price today and are missing from the curve."
+        salida.append({"n": p["pais"], "f": p["fuente"], "a": aviso, "t": tipos})
+    return _json(salida)
+
+
+def armar(c: dict, datos: dict, historico: dict, paises: list[dict]) -> str:
     generado = str(datos.get("generado_utc", ""))
     piezas = {
         "FECHA": con.fecha_larga(c["fecha"]),
@@ -129,6 +175,7 @@ def armar(c: dict, datos: dict, historico: dict) -> str:
         "PANEL_NOTA": "Last completed closes",
         "TABLERO": con.tablero(c, datos),
         "INDICES": indices(historico),
+        "CURVAS": curvas(paises, c["fecha"]),
         "LATERAL": lateral(c),
         "TARJETAS": "".join(tarjeta(b, i == 0) for i, b in enumerate(c["bloques"])),
         "PIE": con.faltantes(c)
@@ -160,7 +207,7 @@ def main() -> None:
     if problemas and estricto:
         morir(f"{len(problemas)} problemas en el contenido. Corregilos y volvé a correr.")
 
-    destino.write_text(armar(c, con.leer_datos(), con.leer_historico()), encoding="utf-8")
+    destino.write_text(armar(c, con.leer_datos(), con.leer_historico(), con.leer_curvas()), encoding="utf-8")
     log(f"Informe armado: {destino} ({destino.stat().st_size / 1024:.0f} KB, {len(c['bloques'])} noticias)")
 
 

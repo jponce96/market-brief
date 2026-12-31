@@ -6,9 +6,9 @@
 <title>Market Brief</title>
 <meta name="claude:search" content="Daily markets report in English. News cards ordered by relevance open on tap; a side column lists data to watch, a five-day calendar and theses under watch; a closed panel holds the closing board. Also known as a morning note or market newsletter.">
 <style>
-:root{color-scheme:light;--bg:#f6f6f2;--surface:#fcfcfb;--ink:#12120f;--ink-2:#4a4945;--muted:#6a6962;--rule:#e2e1d9;--rule-strong:#c9c8bf;--accent:#1c5cab;--accent-soft:#e9f0fa;--up:#006300;--down:#b52b2b;--warn-bg:#fdf4e3;--warn-ink:#6b4d10}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d0d0c;--surface:#1a1a19;--ink:#fff;--ink-2:#c3c2b7;--muted:#9a988f;--rule:#2c2c2a;--rule-strong:#3d3d39;--accent:#7fb2f0;--accent-soft:#16233a;--up:#2fbf4a;--down:#ee7b7b;--warn-bg:#2a2313;--warn-ink:#e8cf95}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0d0d0c;--surface:#1a1a19;--ink:#fff;--ink-2:#c3c2b7;--muted:#9a988f;--rule:#2c2c2a;--rule-strong:#3d3d39;--accent:#7fb2f0;--accent-soft:#16233a;--up:#2fbf4a;--down:#ee7b7b;--warn-bg:#2a2313;--warn-ink:#e8cf95}
+:root{color-scheme:light;--bg:#f6f6f2;--surface:#fcfcfb;--ink:#12120f;--ink-2:#4a4945;--muted:#6a6962;--rule:#e2e1d9;--rule-strong:#c9c8bf;--accent:#1c5cab;--accent-soft:#e9f0fa;--up:#006300;--down:#b52b2b;--s2:#c2571a;--warn-bg:#fdf4e3;--warn-ink:#6b4d10}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d0d0c;--surface:#1a1a19;--ink:#fff;--ink-2:#c3c2b7;--muted:#9a988f;--rule:#2c2c2a;--rule-strong:#3d3d39;--accent:#7fb2f0;--accent-soft:#16233a;--up:#2fbf4a;--down:#ee7b7b;--s2:#d9772f;--warn-bg:#2a2313;--warn-ink:#e8cf95}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0d0c;--surface:#1a1a19;--ink:#fff;--ink-2:#c3c2b7;--muted:#9a988f;--rule:#2c2c2a;--rule-strong:#3d3d39;--accent:#7fb2f0;--accent-soft:#16233a;--up:#2fbf4a;--down:#ee7b7b;--s2:#d9772f;--warn-bg:#2a2313;--warn-ink:#e8cf95}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 .wrap{max-width:1180px;margin:0 auto;padding:32px 16px 64px}
@@ -26,7 +26,7 @@ summary{cursor:pointer;list-style:none;position:relative}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:18px;top:22px;width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
 details[open]>summary::after{transform:rotate(-135deg);top:27px}
-#ix-graf:focus-visible,summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#ix-graf:focus-visible,#cv-graf:focus-visible,summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .panel,.card,.lateral{background:var(--surface);border:1px solid var(--rule)}
 .panel{margin-top:24px}
 .panel>summary,.franja>summary{padding:14px 48px 14px 18px;font-weight:600}
@@ -47,19 +47,30 @@ td{font-variant-numeric:tabular-nums}
 .botones{display:flex;flex-wrap:wrap;gap:4px}
 .botones button{min-height:36px;padding:0 10px;border:1px solid var(--rule);font-size:13px}
 .botones button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
-#ix-lista{padding-top:14px}
+#ix-lista,#cv-lista{padding-top:14px}
+#cv-meses{margin-top:12px;align-items:center}
+#cv-meses span{font-size:13px;color:var(--muted);margin-right:4px}
+#cv-aviso{margin:12px 0 0;padding:8px 12px;font-size:14px}
+#cv-ley span{margin-right:14px;white-space:nowrap}
+#cv-ley i{display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
+.s0{color:var(--accent)}.s1{color:var(--s2)}
 .ix-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin:14px 0 8px}
-#ix-valor{margin:0;font-size:14px;color:var(--ink-2)}
-#ix-valor b{font-size:22px;color:var(--ink);margin-right:8px}
-#ix-graf{position:relative;height:300px;touch-action:pan-y;cursor:crosshair}
-#ix-graf svg{display:block;width:100%;height:100%;overflow:visible}
-#ix-graf text{font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
-#ix-graf .guia{stroke:var(--rule);stroke-width:1}
-#ix-graf .cruz{stroke:var(--rule-strong);stroke-width:1}
+#ix-valor,#cv-valor{margin:0;font-size:14px;color:var(--ink-2)}
+#ix-valor b,#cv-valor b{font-size:22px;color:var(--ink);margin-right:8px}
+#ix-graf,#cv-graf{position:relative;height:300px;touch-action:pan-y;cursor:crosshair}
+#ix-graf svg,#cv-graf svg{display:block;width:100%;height:100%;overflow:visible}
+#ix-graf text,#cv-graf text{font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
+#ix-graf .guia,#cv-graf .guia{stroke:var(--rule);stroke-width:1}
+#ix-graf .cruz,#cv-graf .cruz{stroke:var(--rule-strong);stroke-width:1}
 #ix-graf .serie{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
 #ix-graf circle{fill:var(--accent);stroke:var(--surface);stroke-width:2}
-#ix-globo{position:absolute;top:0;margin:0;padding:6px 10px;background:var(--surface);border:1px solid var(--rule-strong);font-size:13px;line-height:1.4;color:var(--ink-2);white-space:nowrap;pointer-events:none}
-#ix-globo b{display:block;font-size:15px;color:var(--ink)}
+#cv-graf{height:340px;margin-top:12px}
+#cv-graf .curva{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+#cv-graf .hoy{stroke-width:2.75}
+#cv-graf circle{fill:currentColor;stroke:var(--surface);stroke-width:1.5}
+#cv-graf .eje{fill:var(--ink-2)}
+#ix-globo,#cv-globo{position:absolute;top:0;margin:0;padding:6px 10px;background:var(--surface);border:1px solid var(--rule-strong);font-size:13px;line-height:1.4;color:var(--ink-2);white-space:nowrap;pointer-events:none}
+#ix-globo b,#cv-globo b{display:block;font-size:15px;color:var(--ink)}
 .cuerpo-pagina{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}
 .barra{display:flex;justify-content:flex-end}
 .barra button{color:var(--accent)}
@@ -99,7 +110,7 @@ footer ul{padding-left:18px;margin:6px 0}
  .franja[open]>summary{display:none}
  .franja[open] section:first-of-type{border-top:0}
 }
-@media (max-width:600px){table{font-size:13px}th,td{padding:7px 4px}td:first-child{white-space:normal}.hoja{padding-inline:10px}#ix-rangos{display:grid;grid-template-columns:repeat(8,1fr);width:100%}#ix-rangos button{padding:0}#ix-graf{height:250px}}
+@media (max-width:600px){table{font-size:13px}th,td{padding:7px 4px}td:first-child{white-space:normal}.hoja{padding-inline:10px}#ix-rangos{display:grid;grid-template-columns:repeat(8,1fr);width:100%}#ix-rangos button{padding:0}#ix-graf{height:250px}#cv-graf{height:290px}}
 </style>
 </head>
 <body>
@@ -118,7 +129,15 @@ footer ul{padding-left:18px;margin:6px 0}
 <button role="tab" id="tab-indices" aria-controls="hoja-indices" aria-selected="false" hidden>Indices</button>
 </div>
 <div class="hoja" id="hoja-tablero" role="tabpanel" aria-labelledby="tab-tablero">{{TABLERO}}</div>
-<div class="hoja" id="hoja-curvas" role="tabpanel" aria-labelledby="tab-curvas" hidden></div>
+<div class="hoja" id="hoja-curvas" role="tabpanel" aria-labelledby="tab-curvas" hidden>
+<div class="botones" id="cv-lista" role="group" aria-label="Country"></div>
+<p class="aviso" id="cv-aviso" role="note" hidden></p>
+<div class="ix-cab"><p id="cv-valor"></p><div class="botones" id="cv-tipos" role="group" aria-label="Curve"></div></div>
+<p class="nota" id="cv-ley"></p>
+<div id="cv-graf" tabindex="0" role="img"><svg aria-hidden="true"></svg><p id="cv-globo" hidden></p></div>
+<div class="botones" id="cv-meses" role="group" aria-label="Compare with previous months"></div>
+<p class="nota" id="cv-desc"></p>
+</div>
 <div class="hoja" id="hoja-indices" role="tabpanel" aria-labelledby="tab-indices" hidden>
 <div class="botones" id="ix-lista" role="group" aria-label="Index"></div>
 <div class="ix-cab"><p id="ix-valor"></p><div class="botones" id="ix-rangos" role="group" aria-label="Period"></div></div>
@@ -140,6 +159,7 @@ footer ul{padding-left:18px;margin:6px 0}
 <footer>{{PIE}}</footer>
 </div>
 <script type="application/json" id="ix-datos">{{INDICES}}</script>
+<script type="application/json" id="cv-datos">{{CURVAS}}</script>
 <script>
 {
   const cards=[...document.querySelectorAll('.card')], boton=document.getElementById('expandir');
@@ -155,24 +175,26 @@ footer ul{padding-left:18px;margin:6px 0}
     o.setAttribute('aria-selected',o===t);
     document.getElementById(o.getAttribute('aria-controls')).hidden=o!==t;
   })));
-  const datos=JSON.parse(document.getElementById('ix-datos').textContent);
+  const $=id=>document.getElementById(id);
+  const num=(v,d=v<1000?2:0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const fecha=(t,o)=>new Date(t).toLocaleDateString('en-US',{timeZone:'UTC',...o});
+  const larga=t=>fecha(t,{month:'short',day:'numeric',year:'numeric'});
+  const pasos=(a,b)=>{const bruto=(b-a)/4,m=10**Math.floor(Math.log10(bruto)),paso=[1,2,2.5,5,10].map(k=>k*m).find(p=>p>=bruto);
+    const r=[];for(let v=Math.ceil(a/paso)*paso+0;v<=b+paso/1e6;v+=paso)r.push(v||0);return [r,Math.max(0,-Math.floor(Math.log10(paso)+1e-9)+(paso/m==2.5?1:0))]};
+  const crear=(caja,texto,accion)=>{const b=document.createElement('button');b.type='button';b.textContent=texto;
+    b.addEventListener('click',accion);caja.append(b);return b};
+  const datos=JSON.parse($('ix-datos').textContent);
   if(datos.length){
-    const $=id=>document.getElementById(id), DIA=864e5, graf=$('ix-graf'), svg=graf.querySelector('svg');
-    const num=(v,d=v<1000?2:0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-    const fecha=(t,o)=>new Date(t).toLocaleDateString('en-US',{timeZone:'UTC',...o});
-    const larga=t=>fecha(t,{month:'short',day:'numeric',year:'numeric'});
+    const DIA=864e5, graf=$('ix-graf'), svg=graf.querySelector('svg');
     datos.forEach(s=>{let t=Date.parse(s.d);s.f=[t,...s.p.map(p=>t+=p*DIA)]});
     const atras=(t,m)=>{const d=new Date(t),dia=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-m);
       d.setUTCDate(Math.min(dia,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));return +d};
     const RANGOS={'1W':t=>t-7*DIA,'1M':t=>atras(t,1),'3M':t=>atras(t,3),'6M':t=>atras(t,6),
       YTD:t=>Date.UTC(new Date(t).getUTCFullYear(),0,0),'1Y':t=>atras(t,12),'3Y':t=>atras(t,36),'5Y':t=>atras(t,60)};
     let cual=0, rango='1Y', vista=null;
-    const boton=(caja,texto,accion)=>{const b=document.createElement('button');b.type='button';b.textContent=texto;
-      b.addEventListener('click',()=>{accion();dibujar()});caja.append(b)};
+    const boton=(caja,texto,accion)=>crear(caja,texto,()=>{accion();dibujar()});
     datos.forEach((s,i)=>boton($('ix-lista'),s.n,()=>cual=i));
     Object.keys(RANGOS).forEach(r=>boton($('ix-rangos'),r,()=>rango=r));
-    const pasos=(a,b)=>{const bruto=(b-a)/4,m=10**Math.floor(Math.log10(bruto)),paso=[1,2,2.5,5,10].map(k=>k*m).find(p=>p>=bruto);
-      const r=[];for(let v=Math.ceil(a/paso)*paso+0;v<=b+paso/1e6;v+=paso)r.push(v||0);return [r,Math.max(0,-Math.floor(Math.log10(paso)+1e-9)+(paso/m==2.5?1:0))]};
     const dibujar=()=>{
       const s=datos[cual], fin=s.f.at(-1), desde=RANGOS[rango](fin);
       [...$('ix-lista').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===cual));
@@ -214,6 +236,77 @@ footer ul{padding-left:18px;margin:6px 0}
       marcar(Math.max(0,Math.min(vista.f.length-1,$('ix-globo').hidden?vista.j:vista.j+d)))});
     let ancho=0; new ResizeObserver(()=>{if(graf.clientWidth!==ancho){ancho=graf.clientWidth;dibujar()}}).observe(graf);
     $('tab-indices').hidden=false; dibujar();
+  }
+  const paises=JSON.parse($('cv-datos').textContent);
+  if(paises.length){
+    const graf=$('cv-graf'), svg=graf.querySelector('svg'), globo=$('cv-globo'), mes=d=>fecha(d,{month:'short',year:'2-digit'}).replace(' '," '");
+    let pais=0, tipo=0, extra=new Set(), vista=null;
+    paises.forEach((p,i)=>crear($('cv-lista'),p.n,()=>{pais=i;tipo=0;armar()}));
+    const armar=()=>{
+      const p=paises[pais]; tipo=Math.min(tipo,p.t.length-1);
+      const t=p.t[tipo];
+      [...$('cv-lista').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===pais));
+      $('cv-aviso').hidden=!p.a; $('cv-aviso').textContent=p.a;
+      $('cv-tipos').replaceChildren(); $('cv-tipos').hidden=p.t.length<2;
+      p.t.forEach((x,i)=>crear($('cv-tipos'),x.n,()=>{tipo=i;armar()}).setAttribute('aria-pressed',i===tipo));
+      const rotulo=document.createElement('span'); rotulo.textContent='Compare with'; $('cv-meses').replaceChildren(rotulo);
+      // Lo elegido se guarda por mes, para que siga marcado al cambiar de país.
+      t.c.slice(1).forEach(c=>{const m=c.d.slice(0,7), b=crear($('cv-meses'),mes(c.d),()=>{extra.has(m)?extra.delete(m):extra.add(m);b.setAttribute('aria-pressed',extra.has(m));dibujar()});
+        b.setAttribute('aria-pressed',extra.has(m)); b.title='Curve of '+larga(c.d)});
+      const b=document.createElement('b'); b.textContent=p.n; $('cv-valor').replaceChildren(b,`curve of ${larga(t.c[0].d)}`);
+      $('cv-desc').textContent=`Source: ${p.f}. Each month shows its first business day with data.`;
+      dibujar();
+    };
+    const dibujar=()=>{
+      const p=paises[pais], t=p.t[tipo], ver=t.c.filter((c,i)=>!i||extra.has(c.d.slice(0,7)));
+      $('cv-ley').replaceChildren(...(t.s.length>1?t.s.map((n,i)=>{const e=document.createElement('span'),r=document.createElement('i');r.className='s'+i;e.append(r,n);return e}):[]));
+      const W=graf.clientWidth, H=graf.clientHeight; vista=null; globo.hidden=true;
+      if(!W)return;
+      const todos=ver.flatMap(c=>c.p.flat()), xs=todos.map(q=>q[0]), ys=todos.map(q=>q[1]);
+      const aire=(Math.max(...ys)-Math.min(...ys)||1)*.08, lo=Math.min(...ys)-aire, hi=Math.max(...ys)+aire, xm=Math.max(...xs)*1.01;
+      const [gy,dy]=pasos(lo,hi), [gx,dx]=pasos(0,xm), izq=Math.max(...gy.map(y=>num(y,dy).length))*7+10, der=ver.length>1?52:12, abajo=H-40;
+      const X=v=>izq+v/xm*(W-izq-der), Y=v=>22+(hi-v)/(hi-lo)*(abajo-22);
+      let h=`<text class="eje" x="0" y="11">${t.y}</text><text class="eje" x="${W-der}" y="${H-4}" text-anchor="end">${t.x}</text>`;
+      h+=gy.map(y=>`<line class="guia" x1="${izq}" x2="${W-der}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${izq-8}" y="${Y(y)+4}" text-anchor="end">${num(y,dy)}</text>`).join('');
+      h+=gx.map(x=>`<text x="${X(x)}" y="${abajo+17}" text-anchor="middle">${num(x,dx)}</text>`).join('');
+      const pts=[], fines=[];
+      [...ver.entries()].reverse().forEach(([i,c])=>c.p.forEach((q,s)=>{
+        if(!q.length)return;
+        const hoy=!i, op=hoy?1:.75-.45*(t.c.indexOf(c)-1)/12;
+        h+=`<g class="s${s}" opacity="${op.toFixed(2)}"><polyline class="curva${hoy?' hoy':''}" points="${q.map(a=>X(a[0]).toFixed(1)+','+Y(a[1]).toFixed(1)).join(' ')}"/>${hoy||q[0][2]?q.map(a=>`<circle cx="${X(a[0])}" cy="${Y(a[1])}" r="${hoy?4:3}"/>`).join(''):''}</g>`;
+        q.forEach(a=>pts.push({x:X(a[0]),y:Y(a[1]),a,s,c,hoy}));
+        const f=q.at(-1); fines.push({x:X(f[0])+8,y:Y(f[1])+4,n:hoy?'Latest':mes(c.d)});
+      }));
+      if(ver.length>1){
+        fines.sort((a,b)=>a.y-b.y); fines.forEach((f,i)=>{if(i)f.y=Math.max(f.y,fines[i-1].y+13)});
+        const sobra=fines.at(-1).y-(abajo+2); if(sobra>0)for(let i=fines.length-1,tope=abajo+2;i>=0&&fines[i].y>tope;i--,tope-=13)fines[i].y=tope;
+        h+=fines.map(f=>`<text x="${Math.min(f.x,W-44)}" y="${f.y}">${f.n}</text>`).join('');
+      }
+      svg.innerHTML=h+'<g id="cv-marca" visibility="hidden"><line class="cruz"/><circle r="6" style="fill:none;stroke:var(--ink);stroke-width:2"/></g>';
+      const u=t.c[0].p.flat(), min=u.reduce((a,b)=>b[1]<a[1]?b:a), max=u.reduce((a,b)=>b[1]>a[1]?b:a);
+      graf.setAttribute('aria-label',`${p.n}, ${t.n} curve of ${larga(t.c[0].d)}: from ${num(min[1])}% to ${num(max[1])}%. Use the arrow keys to read each point.`);
+      vista={pts,propios:pts.filter(q=>q.hoy).sort((a,b)=>a.x-b.x),t,ver,W,abajo,k:-1};
+    };
+    const marcar=q=>{
+      const {t,ver,W,abajo}=vista, g=$('cv-marca'), b=document.createElement('b'), bono=q.a[2];
+      g.setAttribute('visibility','visible'); const [l,c]=g.children;
+      l.setAttribute('x1',q.x);l.setAttribute('x2',q.x);l.setAttribute('y1',22);l.setAttribute('y2',abajo);c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);
+      const plazo=q.a[0]<1&&!bono?Math.round(q.a[0]*120)/10+' months':num(q.a[0],bono?2:q.a[0]%1?1:0)+' years', filas=[];
+      if(bono){b.textContent=`${bono} · ${num(q.a[1])}%`; filas.push(`${t.x.split(',')[0]}: ${num(q.a[0],2)}`,(t.s[1]?t.s[q.s]+' · ':'')+larga(q.c.d))}
+      else{b.textContent=plazo; ver.forEach(c=>{const v=c.p[0].find(a=>a[0]===q.a[0]);if(v)filas.push(`${larga(c.d)}: ${num(v[1])}%`)})}
+      globo.replaceChildren(b,...filas.flatMap((f,i)=>i?[document.createElement('br'),f]:[f])); globo.hidden=false;
+      globo.style.left=Math.max(0,q.x+14+globo.offsetWidth>W?q.x-14-globo.offsetWidth:q.x+14)+'px';
+    };
+    const soltar=()=>{if(vista){$('cv-marca').setAttribute('visibility','hidden');globo.hidden=true;vista.k=-1}};
+    const mover=e=>{if(!vista)return;const r=graf.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      const conBono=vista.pts[0].a[2], de=conBono?vista.pts:vista.propios, lejos=q=>Math.hypot(q.x-x,conBono?q.y-y:0);
+      const q=de.reduce((a,b)=>lejos(b)<lejos(a)?b:a); vista.k=vista.propios.indexOf(q); marcar(q)};
+    graf.addEventListener('pointermove',mover); graf.addEventListener('pointerdown',mover);
+    graf.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')soltar()}); graf.addEventListener('blur',soltar);
+    graf.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||!vista)return;e.preventDefault();
+      const n=vista.propios.length; vista.k=vista.k<0?(d>0?0:n-1):Math.max(0,Math.min(n-1,vista.k+d)); marcar(vista.propios[vista.k])});
+    let ancho=0; new ResizeObserver(()=>{if(graf.clientWidth!==ancho){ancho=graf.clientWidth;dibujar()}}).observe(graf);
+    $('tab-curvas').hidden=false; armar();
   }
   addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
 }

@@ -42,16 +42,6 @@ def _escalera(*tramos: tuple[int, float]):
     return tasa
 
 
-def _con_residual(flujos, residual_inicial):
-    """Para bonos que ya habían amortizado antes de la primera fecha de la lista."""
-    salida, residual, total = [], residual_inicial, 100.0
-    for f, a, i in flujos:
-        salida.append((f, min(a, residual), i * residual / total))
-        total -= a
-        residual -= min(a, residual)
-    return salida
-
-
 def _2030():
     # 13 cuotas: 4% en julio de 2024 y doce de 8%. En enero de 2025 quedaba 96.
     tasa, residual, salida = _escalera((2027, 0.75), (2030, 1.75)), 96.0, []
@@ -115,8 +105,8 @@ CER = {
     "TZX28": (date(2024, 1, 18), _cero(date(2028, 6, 30))),
     "TZXD8": (date(2026, 6, 16), _cero(date(2028, 12, 15))),
     # TX28 amortiza en 10 cuotas desde mayo de 2024; en noviembre de 2025 quedaba 70.
-    "TX28": (date(2020, 8, 21), _con_residual(
-        _flujos(_semestral(date(2025, 11, 9), date(2028, 11, 9)), lambda f: 2.25, date(2025, 11, 9), 7), 70.0)),
+    "TX28": (date(2020, 8, 21), _flujos(_semestral(date(2025, 11, 9), date(2028, 11, 9)), lambda f: 2.25,
+                                        date(2025, 11, 9), 7, capital=70.0)),
     "TX31": (date(2022, 5, 16), _flujos(_semestral(date(2025, 11, 30), date(2031, 11, 30)), lambda f: 2.5,
                                         date(2027, 5, 30), 10)),
     # Discount: 127,09 por capitalización; 20 cuotas desde junio de 2024. En diciembre de 2025 quedaban 17.
