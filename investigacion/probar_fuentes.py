@@ -1,49 +1,88 @@
-"""Prueba qué fuentes oficiales de curvas responden desde GitHub. Solo lee e imprime."""
-import json
-import ssl
+"""Segunda prueba: formatos exactos. Solo lee e imprime."""
+import io
+import re
 import urllib.request
-from datetime import date, timedelta
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
 
-A = date.today()
-FUENTES = [
-    ("EEUU nominal", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"),
-    ("EEUU real", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_real_yield_curve&field_tdr_date_value=2026&page&_format=csv"),
-    ("Japon mes", "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"),
-    ("Japon historia", "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv"),
-    ("Reino Unido", "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/latest-yield-curve-data.zip"),
-    ("Zona euro AAA", "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y+SR_10Y?format=csvdata&lastNObservations=2"),
-    ("Alemania", "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A?format=csv&lastNObservations=3"),
-    ("Canada", "https://www.bankofcanada.ca/valet/observations/group/bond_yields_benchmark/csv?recent=2"),
-    ("Australia", "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv"),
-    ("China", f"https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery?startDate={A - timedelta(days=10)}&endDate={A}&gjqx=0&qxId=ycqx&locale=en_US"),
-    ("Brasil Tesouro Direto", "https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv"),
-    ("Brasil ANBIMA", "https://www.anbima.com.br/informacoes/est-termo/CZ.asp"),
-    ("Argentina IAMC", "https://www.iamc.com.ar/informediario/"),
-    ("Argentina CER (BCRA)", "https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/30?limit=3"),
-]
-for nombre, url in FUENTES:
-    print(f"\n=== {nombre}")
+UA = {"User-Agent": "Mozilla/5.0 (compatible; market-brief-bot/1.0)"}
+
+
+def bajar(url, t=60):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=t) as r:
+        return r.read()
+
+
+def texto(url):
+    return bajar(url).decode("utf-8", "replace")
+
+
+def china():
+    h = texto("https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery?startDate=2026-12-20&endDate=2026-12-31&gjqx=0&qxId=ycqx&locale=en_US")
+    filas = re.findall(r"<tr.*?</tr>", h, re.S)
+    return "\n".join(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "|", f))[:300] for f in filas[:12])
+
+
+def bundesbank():
+    p = "+".join(f"R{n:02d}XX" for n in (1, 2, 5, 10, 30))
+    return texto(f"https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.{p}.R.A.A._Z._Z.A?format=csv&startPeriod=2026-12-28")[:1500]
+
+
+def bce():
+    p = "+".join(["SR_3M", "SR_6M", "SR_1Y", "SR_30Y"])
+    return texto(f"https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.{p}?format=csvdata&startPeriod=2026-12-28&detail=dataonly")[:1500]
+
+
+def canada():
+    return texto("https://www.bankofcanada.ca/valet/observations/group/bond_yields_benchmark/csv?start_date=2025-11-28")[-900:]
+
+
+def australia():
+    l = [x for x in texto("https://www.rba.gov.au/statistics/tables/csv/f2-data.csv").splitlines() if x.strip(", ")]
+    return "\n".join(x[:200] for x in l[3:12] + l[-3:])
+
+
+def inglaterra():
+    import openpyxl
+    out = []
+    z = zipfile.ZipFile(io.BytesIO(bajar("https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/latest-yield-curve-data.zip")))
+    for n in z.namelist():
+        if "Nominal" in n or "Real" in n:
+            wb = openpyxl.load_workbook(io.BytesIO(z.read(n)), read_only=True, data_only=True)
+            out.append(f"{n} {wb.sheetnames}")
+            hoja = [s for s in wb.sheetnames if "spot curve" in s][-1]
+            filas = list(wb[hoja].iter_rows(values_only=True))
+            out += [str(f[:12]) + " ... " + str(f[-2:]) for f in filas[:7] + filas[-3:]]
+    for n in ("glcnominalddata.zip", "glcrealddata.zip"):
+        b = bajar("https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/" + n)
+        out.append(f"{n} {len(b)} {zipfile.ZipFile(io.BytesIO(b)).namelist()}")
+    return "\n".join(out)
+
+
+def cer():
+    out = []
+    for d in ("2020-08-20", "2022-05-16", "2024-01-15", "2024-01-18", "2024-02-28", "2024-03-01", "2024-05-06", "2026-12-15"):
+        out.append(d + " " + texto(f"https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/30?desde={d}&hasta={d}")[-90:])
+    out.append(texto("https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/30?desde=2025-11-01&limit=3000")[:300])
+    return "\n".join(out)
+
+
+def iamc():
+    h = texto("https://www.iamc.com.ar/informediario/")
+    out = [str(len(h))]
+    for t in ("AL30", "GD35", "AE38", "TZX28", "TX28", "TX31", "DICP", "TZXD7"):
+        for m in list(re.finditer(rf"\b{t}D?\b", h))[:3]:
+            out.append(t + ": " + re.sub(r"\s+", " ", h[max(0, m.start() - 60):m.end() + 260]))
+    return "\n".join(out)
+
+
+def esperar(f):
     try:
-        p = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; market-brief-bot/1.0)"})
-        with urllib.request.urlopen(p, timeout=60, context=ssl.create_default_context()) as r:
-            crudo = r.read(40_000_000)
-            print("OK", r.status, r.headers.get("Content-Type"), len(crudo), "bytes")
-        if crudo[:2] == b"PK":
-            import io, zipfile
-            print(zipfile.ZipFile(io.BytesIO(crudo)).namelist())
-            continue
-        lineas = crudo.decode("utf-8", "replace").splitlines()
-        if nombre.startswith("Brasil Tesouro"):
-            cab = lineas[0]
-            filas = [l.split(";") for l in lineas[1:] if l]
-            clave = lambda f: f[2][6:] + f[2][3:5] + f[2][:2]
-            ult = max(map(clave, filas))
-            print(cab)
-            for f in filas:
-                if clave(f) == ult:
-                    print(";".join(f))
-            continue
-        for l in lineas[:4] + ["..."] + lineas[-3:]:
-            print(l[:400])
+        return f.__name__, f()
     except Exception as e:
-        print("FALLA", type(e).__name__, str(e)[:200])
+        return f.__name__, f"FALLA {type(e).__name__} {e}"
+
+
+with ThreadPoolExecutor(8) as ex:
+    for n, r in ex.map(esperar, [china, bundesbank, bce, canada, australia, inglaterra, cer, iamc]):
+        print(f"\n=== {n}\n{r}")
