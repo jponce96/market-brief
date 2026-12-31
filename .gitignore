@@ -9,6 +9,7 @@
 data/*
 !data/market_data.json
 !data/historico_indices.json
+!data/curvas/
 audio/
 
 # Python

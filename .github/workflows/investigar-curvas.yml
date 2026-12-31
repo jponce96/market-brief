@@ -1,18 +1,29 @@
-name: Investigar fuentes de curvas
+name: Prueba de curvas (temporal)
 
-# Temporal, solo para la Etapa 3. No guarda ni manda nada.
+# Solo para la Etapa 3: baja la historia en la rama y la guarda ahí. Se borra antes de pasar a main.
 on:
   push:
     branches: [claude/etapa-3-curvas]
+    paths: [scripts/bajar_curvas.py, scripts/bonos.py]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   probar:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      TZ: America/Argentina/Buenos_Aires
     steps:
       - uses: actions/checkout@v4
-      - run: pip install openpyxl
-      - run: python3 investigacion/probar_fuentes.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance pandas openpyxl
+      - run: time python scripts/bajar_curvas.py --reconstruir
+      - run: |
+          git config user.name "market-brief-bot"
+          git config user.email "actions@github.com"
+          git add data/curvas && git commit -qm "curvas: historia de prueba" && git push -q
+          ls -l data/curvas
