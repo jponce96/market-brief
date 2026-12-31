@@ -4,6 +4,11 @@ Para cada activo calcula: último cierre, variación del día, de cinco ruedas y
 en lo que va del año. En los bonos del Tesoro la variación va en puntos
 básicos, que es como se mira.
 
+El Treasury a 13 semanas llega de Yahoo como tasa de descuento y se publica como
+rendimiento, igual que los demás plazos. En los futuros, la variación del día y
+la de cinco ruedas comparan siempre el mismo contrato: la serie continua de
+Yahoo salta de un vencimiento a otro y ese salto no es una suba ni una baja.
+
 Regla de cierres, para todo: vale el último cierre con fecha anterior a hoy en
 Buenos Aires. Así Europa nunca sale con precios en vivo ni Asia con la rueda
 de hoy. Un dato demasiado viejo se informa como faltante, nunca como actual.
@@ -121,6 +126,52 @@ def _serie_yahoo(ticker: str, inicio: date) -> pd.Series | None:
     return cierres.dropna()
 
 
+def _descongelar(ticker: str, cierres: pd.Series, max_iguales: int) -> pd.Series | None:
+    """Si Yahoo repite el mismo cierre varias ruedas, usa el último precio de cada día de la serie horaria.
+
+    Mira las últimas semanas y no solo el final: el día que el dato se destraba, la
+    variación se mediría contra el precio congelado.
+    """
+    ultimos = cierres.iloc[-15:]
+    tramo = (ultimos != ultimos.shift()).cumsum()
+    largo = tramo.map(tramo.value_counts())
+    iguales = ultimos.index[largo >= 3]
+    if not len(iguales):
+        return cierres
+    try:
+        horas = yf.Ticker(ticker).history(start=iguales[0].date().isoformat(), interval="1h")["Close"].dropna()
+        por_dia = horas.groupby(horas.index.tz_localize(None).normalize()).last().reindex(iguales).dropna()
+    except Exception as e:
+        log(f"  {ticker}: sin datos por hora ({e})")
+        por_dia = pd.Series(dtype=float)
+    if por_dia.empty:
+        # Pocas ruedas iguales pueden ser reales; muchas, sin otra fuente que lo confirme, no se publican.
+        return cierres if largo.iloc[-1] <= max_iguales else None
+    log(f"  {ticker}: cierre diario repetido desde {iguales[0]:%Y-%m-%d}; se usa la serie por hora")
+    return pd.concat([cierres.drop(iguales), por_dia]).sort_index()
+
+
+def _rendimiento_letra(descuento: pd.Series, dias: int = 91) -> pd.Series:
+    """De tasa de descuento (base 360) a rendimiento equivalente de bono (base 365), en %."""
+    d = descuento / 100
+    return 365 * d / (360 - dias * d) * 100
+
+
+def _mismo_contrato(cierres: pd.Series, raiz: str, bolsa: str) -> tuple[str, pd.Series] | None:
+    """El contrato que hoy sigue la serie continua: el que tiene su mismo último cierre."""
+    dia, ultimo = cierres.index[-1], float(cierres.iloc[-1])
+    for i in range(6):
+        anio, mes = divmod(dia.year * 12 + dia.month - 1 + i, 12)
+        contrato = f"{raiz}{'FGHJKMNQUVXZ'[mes]}{anio % 100:02d}"
+        serie = _serie_yahoo(f"{contrato}.{bolsa}", (dia - timedelta(days=30)).date())
+        if serie is None:
+            continue
+        serie = serie[serie.index <= dia]
+        if len(serie) >= 6 and serie.index[-1] == dia and abs(float(serie.iloc[-1]) / ultimo - 1) < 1e-5:
+            return contrato, serie
+    return None
+
+
 def bajar_serie(ticker: str, datos: dict, inicio: date) -> pd.Series | None:
     """Cierres diarios de un activo, sin la rueda de hoy. La usan el tablero y el histórico."""
     if ticker in datos.get("indices_byma", {}):
@@ -139,7 +190,14 @@ def bajar_serie(ticker: str, datos: dict, inicio: date) -> pd.Series | None:
                 cierres = larga.combine_first(nuevos)
     else:
         cierres = _serie_yahoo(ticker, inicio)
-    return None if cierres is None else _solo_cerradas(cierres)
+    if cierres is None:
+        return None
+    cierres = _solo_cerradas(cierres)
+    if ticker not in datos.get("indices_byma", {}) and len(cierres):
+        cierres = _descongelar(ticker, cierres, datos.get("max_ruedas_atraso", 5))
+    if cierres is not None and ticker in datos.get("tasas_de_descuento", []):
+        cierres = _rendimiento_letra(cierres)
+    return cierres
 
 
 def _cierre_ano_previo(cierres: pd.Series) -> float | None:
@@ -160,6 +218,7 @@ def _variacion(actual: float, anterior: float | None, como_tasa: bool) -> float 
 def construir_filas(config: dict) -> list[dict]:
     grupos = config["datos"]["grupos"]
     como_tasa = set(config["datos"].get("tickers_como_tasa", []))
+    futuros = config["datos"].get("futuros", {})
     max_atraso = config["datos"].get("max_ruedas_atraso", 5)
     filas: list[dict] = []
 
@@ -182,8 +241,15 @@ def construir_filas(config: dict) -> list[dict]:
 
             es_tasa = ticker in como_tasa
             ultimo = float(cierres.iloc[-1])
-            previo = float(cierres.iloc[-2])
-            hace_cinco = float(cierres.iloc[-6]) if len(cierres) >= 6 else None
+            recientes, extra = cierres, {}
+            if ticker in futuros:
+                if hallado := _mismo_contrato(cierres, *futuros[ticker]):
+                    extra["contrato"], recientes = hallado
+                else:
+                    log(f"  {nombre}: no se identificó el contrato, la variación puede incluir un cambio de vencimiento")
+                    extra["nota"] = "contrato no identificado: var_dia y var_5_ruedas pueden incluir un cambio de vencimiento"
+            previo = float(recientes.iloc[-2])
+            hace_cinco = float(recientes.iloc[-6]) if len(recientes) >= 6 else None
 
             filas.append(
                 {
@@ -196,6 +262,7 @@ def construir_filas(config: dict) -> list[dict]:
                     "var_dia": _variacion(ultimo, previo, es_tasa),
                     "var_5_ruedas": _variacion(ultimo, hace_cinco, es_tasa),
                     "var_ytd": _variacion(ultimo, _cierre_ano_previo(cierres), es_tasa),
+                    **extra,
                 }
             )
             log(f"  {nombre}: {round(ultimo, 2)}")

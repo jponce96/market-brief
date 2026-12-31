@@ -65,6 +65,10 @@
     },
     "tickers_como_tasa": ["^IRX", "^FVX", "^TNX", "^TYX"],
 
+    "_nota_futuros": "Raíz y bolsa de cada contrato en Yahoo, para comparar siempre el mismo vencimiento.",
+    "futuros": {"CL=F": ["CL", "NYM"], "BZ=F": ["BZ", "NYM"], "GC=F": ["GC", "CMX"], "HG=F": ["HG", "CMX"], "ZS=F": ["ZS", "CBT"]},
+    "tasas_de_descuento": ["^IRX"],
+
     "_nota_historico": "Índices del gráfico, en el orden de los botones. Las descripciones van en inglés, como el informe.",
     "historico": {
       "^GSPC": {"nombre": "S&P 500", "descripcion": "500 large US companies, weighted by market value."},
