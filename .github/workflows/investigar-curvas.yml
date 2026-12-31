@@ -1,0 +1,17 @@
+name: Investigar fuentes de curvas
+
+# Temporal, solo para la Etapa 3. No guarda ni manda nada.
+on:
+  push:
+    branches: [claude/etapa-3-curvas]
+
+permissions:
+  contents: read
+
+jobs:
+  probar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 investigacion/probar_fuentes.py
