@@ -1,5 +1,5 @@
 {
-  "generado_utc": "2026-12-31T21:16:03Z",
+  "generado_utc": "2026-12-31T21:34:45Z",
   "nota_unidades": "var_dia, var_5_ruedas y var_ytd van en % salvo unidad='tasa', donde van en puntos básicos",
   "nota_cierres": "último cierre con fecha anterior a hoy en Buenos Aires; fecha_cierre puede variar entre mercados",
   "filas": [
@@ -130,10 +130,10 @@
       "ticker": "^IRX",
       "unidad": "tasa",
       "fecha_cierre": "2026-12-30",
-      "ultimo": 4.303,
-      "var_dia": -2.2,
-      "var_5_ruedas": -2.7,
-      "var_ytd": 75.6
+      "ultimo": 4.4107,
+      "var_dia": -2.3,
+      "var_5_ruedas": -2.8,
+      "var_ytd": 78.2
     },
     {
       "grupo": "Tasas US",
@@ -177,7 +177,8 @@
       "ultimo": 76.36,
       "var_dia": -3.26,
       "var_5_ruedas": -9.46,
-      "var_ytd": 32.99
+      "var_ytd": 32.99,
+      "contrato": "CLG27"
     },
     {
       "grupo": "Commodities",
@@ -188,7 +189,8 @@
       "ultimo": 87.03,
       "var_dia": -2.62,
       "var_5_ruedas": -7.32,
-      "var_ytd": 43.02
+      "var_ytd": 43.02,
+      "contrato": "BZG27"
     },
     {
       "grupo": "Commodities",
@@ -199,7 +201,8 @@
       "ultimo": 3533.6,
       "var_dia": -0.86,
       "var_5_ruedas": -2.04,
-      "var_ytd": -18.6
+      "var_ytd": -18.6,
+      "contrato": "GCG27"
     },
     {
       "grupo": "Commodities",
@@ -208,9 +211,10 @@
       "unidad": "precio",
       "fecha_cierre": "2026-12-30",
       "ultimo": 5.4325,
-      "var_dia": 1.01,
-      "var_5_ruedas": 0.82,
-      "var_ytd": -3.51
+      "var_dia": 0.86,
+      "var_5_ruedas": 0.59,
+      "var_ytd": -3.51,
+      "contrato": "HGF27"
     },
     {
       "grupo": "Commodities",
@@ -221,7 +225,8 @@
       "ultimo": 1266.25,
       "var_dia": 0.04,
       "var_5_ruedas": -0.1,
-      "var_ytd": 22.88
+      "var_ytd": 22.88,
+      "contrato": "ZSF27"
     },
     {
       "grupo": "Monedas",
@@ -262,10 +267,10 @@
       "ticker": "USDCNY=X",
       "unidad": "precio",
       "fecha_cierre": "2026-12-30",
-      "ultimo": 6.7052,
-      "var_dia": 0.0,
-      "var_5_ruedas": 0.0,
-      "var_ytd": -4.16
+      "ultimo": 6.6532,
+      "var_dia": -0.12,
+      "var_5_ruedas": -0.79,
+      "var_ytd": -4.9
     },
     {
       "grupo": "Monedas",
