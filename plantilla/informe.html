@@ -6,9 +6,9 @@
 <title>Market Brief</title>
 <meta name="claude:search" content="Daily markets report in English. News cards ordered by relevance open on tap; a side column lists data to watch, a five-day calendar and theses under watch; a closed panel holds the closing board. Also known as a morning note or market newsletter.">
 <style>
-:root{color-scheme:light;--bg:#f6f6f2;--surface:#fcfcfb;--ink:#12120f;--ink-2:#4a4945;--muted:#6a6962;--rule:#e2e1d9;--rule-strong:#c9c8bf;--accent:#1c5cab;--accent-soft:#e9f0fa;--up:#006300;--down:#b52b2b;--s2:#c2571a;--warn-bg:#fdf4e3;--warn-ink:#6b4d10}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d0d0c;--surface:#1a1a19;--ink:#fff;--ink-2:#c3c2b7;--muted:#9a988f;--rule:#2c2c2a;--rule-strong:#3d3d39;--accent:#7fb2f0;--accent-soft:#16233a;--up:#2fbf4a;--down:#ee7b7b;--s2:#d9772f;--warn-bg:#2a2313;--warn-ink:#e8cf95}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0d0d0c;--surface:#1a1a19;--ink:#fff;--ink-2:#c3c2b7;--muted:#9a988f;--rule:#2c2c2a;--rule-strong:#3d3d39;--accent:#7fb2f0;--accent-soft:#16233a;--up:#2fbf4a;--down:#ee7b7b;--s2:#d9772f;--warn-bg:#2a2313;--warn-ink:#e8cf95}
+:root{color-scheme:light;--bg:#f6f6f2;--surface:#fcfcfb;--ink:#12120f;--ink-2:#4a4945;--muted:#6a6962;--rule:#e2e1d9;--rule-strong:#c9c8bf;--accent:#1c5cab;--accent-soft:#e9f0fa;--up:#006300;--down:#b52b2b;--s1:#1c5cab;--s2:#c2571a;--warn-bg:#fdf4e3;--warn-ink:#6b4d10}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d0d0c;--surface:#1a1a19;--ink:#fff;--ink-2:#c3c2b7;--muted:#9a988f;--rule:#2c2c2a;--rule-strong:#3d3d39;--accent:#7fb2f0;--accent-soft:#16233a;--up:#2fbf4a;--down:#ee7b7b;--s1:#3987e5;--s2:#d9772f;--warn-bg:#2a2313;--warn-ink:#e8cf95}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d0d0c;--surface:#1a1a19;--ink:#fff;--ink-2:#c3c2b7;--muted:#9a988f;--rule:#2c2c2a;--rule-strong:#3d3d39;--accent:#7fb2f0;--accent-soft:#16233a;--up:#2fbf4a;--down:#ee7b7b;--s1:#3987e5;--s2:#d9772f;--warn-bg:#2a2313;--warn-ink:#e8cf95}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 .wrap{max-width:1180px;margin:0 auto;padding:32px 16px 64px}
@@ -53,7 +53,7 @@ td{font-variant-numeric:tabular-nums}
 #cv-aviso{margin:12px 0 0;padding:8px 12px;font-size:14px}
 #cv-ley span{margin-right:14px;white-space:nowrap}
 #cv-ley i{display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
-.s0{color:var(--accent)}.s1{color:var(--s2)}
+.s0{color:var(--s1)}.s1{color:var(--s2)}
 .ix-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin:14px 0 8px}
 #ix-valor,#cv-valor{margin:0;font-size:14px;color:var(--ink-2)}
 #ix-valor b,#cv-valor b{font-size:22px;color:var(--ink);margin-right:8px}
@@ -179,7 +179,7 @@ footer ul{padding-left:18px;margin:6px 0}
   const num=(v,d=v<1000?2:0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
   const fecha=(t,o)=>new Date(t).toLocaleDateString('en-US',{timeZone:'UTC',...o});
   const larga=t=>fecha(t,{month:'short',day:'numeric',year:'numeric'});
-  const pasos=(a,b)=>{const bruto=(b-a)/4,m=10**Math.floor(Math.log10(bruto)),paso=[1,2,2.5,5,10].map(k=>k*m).find(p=>p>=bruto);
+  const pasos=(a,b,n=4)=>{const bruto=(b-a)/n,m=10**Math.floor(Math.log10(bruto)),paso=[1,2,2.5,5,10].map(k=>k*m).find(p=>p>=bruto);
     const r=[];for(let v=Math.ceil(a/paso)*paso+0;v<=b+paso/1e6;v+=paso)r.push(v||0);return [r,Math.max(0,-Math.floor(Math.log10(paso)+1e-9)+(paso/m==2.5?1:0))]};
   const crear=(caja,texto,accion)=>{const b=document.createElement('button');b.type='button';b.textContent=texto;
     b.addEventListener('click',accion);caja.append(b);return b};
@@ -264,20 +264,21 @@ footer ul{padding-left:18px;margin:6px 0}
       if(!W)return;
       const todos=ver.flatMap(c=>c.p.flat()), xs=todos.map(q=>q[0]), ys=todos.map(q=>q[1]);
       const aire=(Math.max(...ys)-Math.min(...ys)||1)*.08, lo=Math.min(...ys)-aire, hi=Math.max(...ys)+aire, xm=Math.max(...xs)*1.01;
-      const [gy,dy]=pasos(lo,hi), [gx,dx]=pasos(0,xm), izq=Math.max(...gy.map(y=>num(y,dy).length))*7+10, der=ver.length>1?52:12, abajo=H-40;
+      const [gy,dy]=pasos(lo,hi), [gx,dx]=pasos(0,xm,W>600?8:5), izq=Math.max(...gy.map(y=>num(y,dy).length))*7+10, der=ver.length>1?52:12, abajo=H-40;
       const X=v=>izq+v/xm*(W-izq-der), Y=v=>22+(hi-v)/(hi-lo)*(abajo-22);
       let h=`<text class="eje" x="0" y="11">${t.y}</text><text class="eje" x="${W-der}" y="${H-4}" text-anchor="end">${t.x}</text>`;
       h+=gy.map(y=>`<line class="guia" x1="${izq}" x2="${W-der}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${izq-8}" y="${Y(y)+4}" text-anchor="end">${num(y,dy)}</text>`).join('');
       h+=gx.map(x=>`<text x="${X(x)}" y="${abajo+17}" text-anchor="middle">${num(x,dx)}</text>`).join('');
-      const pts=[], fines=[];
+      // Con dos series, el mes se rotula solo en la que llega más lejos.
+      const larga_s=t.c[0].p.map(q=>q.at(-1)?.[0]||0), rotula=larga_s.indexOf(Math.max(...larga_s)), pts=[], fines=[];
       [...ver.entries()].reverse().forEach(([i,c])=>c.p.forEach((q,s)=>{
         if(!q.length)return;
         const hoy=!i, op=hoy?1:.75-.45*(t.c.indexOf(c)-1)/12;
         h+=`<g class="s${s}" opacity="${op.toFixed(2)}"><polyline class="curva${hoy?' hoy':''}" points="${q.map(a=>X(a[0]).toFixed(1)+','+Y(a[1]).toFixed(1)).join(' ')}"/>${hoy||q[0][2]?q.map(a=>`<circle cx="${X(a[0])}" cy="${Y(a[1])}" r="${hoy?4:3}"/>`).join(''):''}</g>`;
         q.forEach(a=>pts.push({x:X(a[0]),y:Y(a[1]),a,s,c,hoy}));
-        const f=q.at(-1); fines.push({x:X(f[0])+8,y:Y(f[1])+4,n:hoy?'Latest':mes(c.d)});
+        const f=q.at(-1); if(s===rotula)fines.push({x:X(f[0])+8,y:Y(f[1])+4,n:hoy?'Latest':mes(c.d)});
       }));
-      if(ver.length>1){
+      if(ver.length>1&&fines.length){
         fines.sort((a,b)=>a.y-b.y); fines.forEach((f,i)=>{if(i)f.y=Math.max(f.y,fines[i-1].y+13)});
         const sobra=fines.at(-1).y-(abajo+2); if(sobra>0)for(let i=fines.length-1,tope=abajo+2;i>=0&&fines[i].y>tope;i--,tope-=13)fines[i].y=tope;
         h+=fines.map(f=>`<text x="${Math.min(f.x,W-44)}" y="${f.y}">${f.n}</text>`).join('');
@@ -291,10 +292,11 @@ footer ul{padding-left:18px;margin:6px 0}
       const {t,ver,W,abajo}=vista, g=$('cv-marca'), b=document.createElement('b'), bono=q.a[2];
       g.setAttribute('visibility','visible'); const [l,c]=g.children;
       l.setAttribute('x1',q.x);l.setAttribute('x2',q.x);l.setAttribute('y1',22);l.setAttribute('y2',abajo);c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);
-      const plazo=q.a[0]<1&&!bono?Math.round(q.a[0]*120)/10+' months':num(q.a[0],bono?2:q.a[0]%1?1:0)+' years', filas=[];
+      const n=q.a[0]<1?Math.round(q.a[0]*120)/10:q.a[0], plazo=n+(q.a[0]<1?' month':' year')+(n===1?'':'s'), filas=[];
       if(bono){b.textContent=`${bono} · ${num(q.a[1])}%`; filas.push(`${t.x.split(',')[0]}: ${num(q.a[0],2)}`,(t.s[1]?t.s[q.s]+' · ':'')+larga(q.c.d))}
       else{b.textContent=plazo; ver.forEach(c=>{const v=c.p[0].find(a=>a[0]===q.a[0]);if(v)filas.push(`${larga(c.d)}: ${num(v[1])}%`)})}
       globo.replaceChildren(b,...filas.flatMap((f,i)=>i?[document.createElement('br'),f]:[f])); globo.hidden=false;
+      globo.style.top=(q.y<(22+abajo)/2?abajo-globo.offsetHeight-6:0)+'px';
       globo.style.left=Math.max(0,q.x+14+globo.offsetWidth>W?q.x-14-globo.offsetWidth:q.x+14)+'px';
     };
     const soltar=()=>{if(vista){$('cv-marca').setAttribute('visibility','hidden');globo.hidden=true;vista.k=-1}};

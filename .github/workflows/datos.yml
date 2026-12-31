@@ -5,6 +5,11 @@ name: Datos de mercado
 # varias horas. También se puede correr a mano con "Run workflow".
 on:
   workflow_dispatch:
+    inputs:
+      reconstruir:
+        description: "Reconstruir historia: baja de nuevo los 13 meses de curvas"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,6 +40,20 @@ jobs:
           git config user.email "actions@github.com"
           git add data/market_data.json data/historico_indices.json
           git diff --staged --quiet || git commit -m "datos de mercado $(date +%F)"
+          git push
+
+      # Aparte de los cierres: si una fuente oficial falla o se cuelga, el resto
+      # ya está guardado. Los problemas salen en amarillo y en data/curvas/estado.json.
+      - name: Bajar curvas soberanas
+        timeout-minutes: 8
+        continue-on-error: true
+        env:
+          RECONSTRUIR: ${{ inputs.reconstruir }}
+        run: |
+          if [ "$RECONSTRUIR" = true ]; then opcion=--reconstruir; fi
+          python scripts/bajar_curvas.py $opcion
+          git add data/curvas
+          git diff --staged --quiet || git commit -m "curvas soberanas $(date +%F)"
           git push
 
       # Va al final a propósito: los datos ya quedaron guardados y el informe
