@@ -1,0 +1,72 @@
+{
+ "generado_utc": "2026-12-31T21:10:33Z",
+ "paises": {
+  "us": {
+   "nombre": "United States",
+   "estado": "ok",
+   "ultimo": "2026-12-30",
+   "problemas": []
+  },
+  "ar": {
+   "nombre": "Argentina",
+   "estado": "ok",
+   "ultimo": "2026-12-30",
+   "problemas": []
+  },
+  "br": {
+   "nombre": "Brazil",
+   "estado": "ok",
+   "ultimo": "2026-12-30",
+   "problemas": []
+  },
+  "ea": {
+   "nombre": "Euro area (AAA)",
+   "estado": "ok",
+   "ultimo": "2026-12-29",
+   "problemas": []
+  },
+  "de": {
+   "nombre": "Germany",
+   "estado": "ok",
+   "ultimo": "2026-12-30",
+   "problemas": []
+  },
+  "uk": {
+   "nombre": "United Kingdom",
+   "estado": "atrasado",
+   "ultimo": "2026-12-17",
+   "problemas": [
+    "Nominal: último dato 2026-12-17, 9 días hábiles de atraso",
+    "Real (RPI): último dato 2026-12-17, 9 días hábiles de atraso"
+   ]
+  },
+  "jp": {
+   "nombre": "Japan",
+   "estado": "atrasado",
+   "ultimo": "2026-12-25",
+   "problemas": [
+    "Nominal: último dato 2026-12-25, 3 días hábiles de atraso"
+   ]
+  },
+  "cn": {
+   "nombre": "China",
+   "estado": "ok",
+   "ultimo": "2026-12-30",
+   "problemas": []
+  },
+  "ca": {
+   "nombre": "Canada",
+   "estado": "ok",
+   "ultimo": "2026-12-30",
+   "problemas": []
+  },
+  "au": {
+   "nombre": "Australia",
+   "estado": "atrasado",
+   "ultimo": "2026-12-23",
+   "problemas": [
+    "Nominal: último dato 2026-12-23, 5 días hábiles de atraso"
+   ]
+  }
+ }
+}
