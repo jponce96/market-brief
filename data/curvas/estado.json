@@ -1,10 +1,10 @@
 {
- "generado_utc": "2026-12-31T21:35:15Z",
+ "generado_utc": "2027-01-01T09:00:59Z",
  "paises": {
   "us": {
    "nombre": "United States",
    "estado": "ok",
-   "ultimo": "2026-12-30",
+   "ultimo": "2026-12-31",
    "problemas": []
   },
   "ar": {
@@ -36,8 +36,8 @@
    "estado": "atrasado",
    "ultimo": "2026-12-17",
    "problemas": [
-    "Nominal: último dato 2026-12-17, 9 días hábiles de atraso",
-    "Real (RPI): último dato 2026-12-17, 9 días hábiles de atraso"
+    "Nominal: último dato 2026-12-17, 10 días hábiles de atraso",
+    "Real (RPI): último dato 2026-12-17, 10 días hábiles de atraso"
    ]
   },
   "jp": {
@@ -45,13 +45,13 @@
    "estado": "atrasado",
    "ultimo": "2026-12-25",
    "problemas": [
-    "Nominal: último dato 2026-12-25, 3 días hábiles de atraso"
+    "Nominal: último dato 2026-12-25, 4 días hábiles de atraso"
    ]
   },
   "cn": {
    "nombre": "China",
    "estado": "ok",
-   "ultimo": "2026-12-30",
+   "ultimo": "2026-12-31",
    "problemas": []
   },
   "ca": {
@@ -65,7 +65,7 @@
    "estado": "atrasado",
    "ultimo": "2026-12-23",
    "problemas": [
-    "Nominal: último dato 2026-12-23, 5 días hábiles de atraso"
+    "Nominal: último dato 2026-12-23, 6 días hábiles de atraso"
    ]
   }
  }
