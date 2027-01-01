@@ -1,5 +1,5 @@
 {
-  "generado_utc": "2026-12-31T21:34:45Z",
+  "generado_utc": "2027-01-01T09:00:36Z",
   "nota_unidades": "var_dia, var_5_ruedas y var_ytd van en % salvo unidad='tasa', donde van en puntos básicos",
   "nota_cierres": "último cierre con fecha anterior a hoy en Buenos Aires; fecha_cierre puede variar entre mercados",
   "filas": [
@@ -8,66 +8,66 @@
       "nombre": "S&P 500",
       "ticker": "^GSPC",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 7331.44,
-      "var_dia": -0.84,
-      "var_5_ruedas": 0.18,
-      "var_ytd": 7.1
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 7265.61,
+      "var_dia": -0.9,
+      "var_5_ruedas": -1.53,
+      "var_ytd": 6.14
     },
     {
       "grupo": "Equities US",
       "nombre": "Nasdaq Composite",
       "ticker": "^IXIC",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 24729.82,
-      "var_dia": -0.83,
-      "var_5_ruedas": -0.07,
-      "var_ytd": 6.4
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 24493.17,
+      "var_dia": -0.96,
+      "var_5_ruedas": -2.14,
+      "var_ytd": 5.38
     },
     {
       "grupo": "Equities US",
       "nombre": "Dow Jones",
       "ticker": "^DJI",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 49962.51,
-      "var_dia": -0.98,
-      "var_5_ruedas": 0.36,
-      "var_ytd": 3.95
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 49520.78,
+      "var_dia": -0.88,
+      "var_5_ruedas": -1.17,
+      "var_ytd": 3.03
     },
     {
       "grupo": "Equities US",
       "nombre": "Russell 2000",
       "ticker": "^RUT",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 2645.18,
-      "var_dia": -1.53,
-      "var_5_ruedas": -1.18,
-      "var_ytd": 6.58
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 2621.44,
+      "var_dia": -0.9,
+      "var_5_ruedas": -2.5,
+      "var_ytd": 5.62
     },
     {
       "grupo": "Equities US",
       "nombre": "VIX",
       "ticker": "^VIX",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 16.82,
-      "var_dia": 8.17,
-      "var_5_ruedas": -3.05,
-      "var_ytd": 12.51
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 17.69,
+      "var_dia": 5.17,
+      "var_5_ruedas": 12.82,
+      "var_ytd": 18.33
     },
     {
       "grupo": "Equities internacionales",
       "nombre": "Stoxx 600",
       "ticker": "^STOXX",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 663.04,
-      "var_dia": 0.16,
-      "var_5_ruedas": 2.46,
-      "var_ytd": 11.85
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 662.68,
+      "var_dia": -0.05,
+      "var_5_ruedas": 1.87,
+      "var_ytd": 11.79
     },
     {
       "grupo": "Equities internacionales",
@@ -85,11 +85,11 @@
       "nombre": "FTSE 100",
       "ticker": "^FTSE",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 10948.6,
-      "var_dia": 0.03,
-      "var_5_ruedas": 1.81,
-      "var_ytd": 10.24
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 10960.3,
+      "var_dia": 0.11,
+      "var_5_ruedas": 1.46,
+      "var_ytd": 10.36
     },
     {
       "grupo": "Equities internacionales",
@@ -107,21 +107,21 @@
       "nombre": "Hang Seng",
       "ticker": "^HSI",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 22723.81,
-      "var_dia": 1.01,
-      "var_5_ruedas": 2.22,
-      "var_ytd": -11.34
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 22773.48,
+      "var_dia": 0.22,
+      "var_5_ruedas": 0.8,
+      "var_ytd": -11.15
     },
     {
       "grupo": "Equities internacionales",
       "nombre": "MSCI Merval",
       "ticker": "^MERV",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
+      "fecha_cierre": "2026-12-31",
       "ultimo": 93099.3,
-      "var_dia": 0.09,
-      "var_5_ruedas": -2.99,
+      "var_dia": 0.0,
+      "var_5_ruedas": -2.14,
       "var_ytd": -15.29
     },
     {
@@ -129,55 +129,55 @@
       "nombre": "Treasury 13 semanas",
       "ticker": "^IRX",
       "unidad": "tasa",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 4.4107,
-      "var_dia": -2.3,
-      "var_5_ruedas": -2.8,
-      "var_ytd": 78.2
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 4.4149,
+      "var_dia": 0.4,
+      "var_5_ruedas": -2.9,
+      "var_ytd": 78.6
     },
     {
       "grupo": "Tasas US",
       "nombre": "Treasury 5 anios",
       "ticker": "^FVX",
       "unidad": "tasa",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 4.87,
-      "var_dia": -2.6,
-      "var_5_ruedas": 1.7,
-      "var_ytd": 114.8
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 5.031,
+      "var_dia": 16.1,
+      "var_5_ruedas": 16.2,
+      "var_ytd": 130.9
     },
     {
       "grupo": "Tasas US",
       "nombre": "Treasury 10 anios",
       "ticker": "^TNX",
       "unidad": "tasa",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 5.056,
-      "var_dia": -0.8,
-      "var_5_ruedas": 4.5,
-      "var_ytd": 89.3
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 5.2,
+      "var_dia": 14.4,
+      "var_5_ruedas": 17.2,
+      "var_ytd": 103.7
     },
     {
       "grupo": "Tasas US",
       "nombre": "Treasury 30 anios",
       "ticker": "^TYX",
       "unidad": "tasa",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 5.471,
-      "var_dia": 1.1,
-      "var_5_ruedas": 6.1,
-      "var_ytd": 63.1
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 5.581,
+      "var_dia": 11.0,
+      "var_5_ruedas": 15.5,
+      "var_ytd": 74.1
     },
     {
       "grupo": "Commodities",
       "nombre": "WTI",
       "ticker": "CL=F",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 76.36,
-      "var_dia": -3.26,
-      "var_5_ruedas": -9.46,
-      "var_ytd": 32.99,
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 80.87,
+      "var_dia": 5.91,
+      "var_5_ruedas": -0.52,
+      "var_ytd": 40.84,
       "contrato": "CLG27"
     },
     {
@@ -185,23 +185,23 @@
       "nombre": "Brent",
       "ticker": "BZ=F",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 87.03,
-      "var_dia": -2.62,
-      "var_5_ruedas": -7.32,
-      "var_ytd": 43.02,
-      "contrato": "BZG27"
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 90.33,
+      "var_dia": 7.13,
+      "var_5_ruedas": 2.13,
+      "var_ytd": 48.45,
+      "contrato": "BZH27"
     },
     {
       "grupo": "Commodities",
       "nombre": "Oro",
       "ticker": "GC=F",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 3533.6,
-      "var_dia": -0.86,
-      "var_5_ruedas": -2.04,
-      "var_ytd": -18.6,
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 3596.7,
+      "var_dia": 1.79,
+      "var_5_ruedas": -0.61,
+      "var_ytd": -17.15,
       "contrato": "GCG27"
     },
     {
@@ -209,11 +209,11 @@
       "nombre": "Cobre",
       "ticker": "HG=F",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 5.4325,
-      "var_dia": 0.86,
-      "var_5_ruedas": 0.59,
-      "var_ytd": -3.51,
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 5.9815,
+      "var_dia": 10.11,
+      "var_5_ruedas": 10.38,
+      "var_ytd": 6.24,
       "contrato": "HGF27"
     },
     {
@@ -221,11 +221,11 @@
       "nombre": "Soja",
       "ticker": "ZS=F",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 1266.25,
-      "var_dia": 0.04,
-      "var_5_ruedas": -0.1,
-      "var_ytd": 22.88,
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 1278.5,
+      "var_dia": 0.97,
+      "var_5_ruedas": -0.49,
+      "var_ytd": 24.07,
       "contrato": "ZSF27"
     },
     {
@@ -233,77 +233,77 @@
       "nombre": "Dollar Index",
       "ticker": "DX-Y.NYB",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 107.0,
-      "var_dia": 0.18,
-      "var_5_ruedas": 0.84,
-      "var_ytd": 8.87
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 107.44,
+      "var_dia": 0.41,
+      "var_5_ruedas": 1.01,
+      "var_ytd": 9.32
     },
     {
       "grupo": "Monedas",
       "nombre": "EUR/USD",
       "ticker": "EURUSD=X",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 1.0629,
-      "var_dia": -0.44,
-      "var_5_ruedas": -0.72,
-      "var_ytd": -9.52
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 1.0597,
+      "var_dia": -0.3,
+      "var_5_ruedas": -0.99,
+      "var_ytd": -9.79
     },
     {
       "grupo": "Monedas",
       "nombre": "USD/JPY",
       "ticker": "USDJPY=X",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 162.74,
-      "var_dia": 0.09,
-      "var_5_ruedas": 0.65,
-      "var_ytd": 4.04
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 162.43,
+      "var_dia": -0.19,
+      "var_5_ruedas": 0.51,
+      "var_ytd": 3.84
     },
     {
       "grupo": "Monedas",
       "nombre": "USD/CNY",
       "ticker": "USDCNY=X",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 6.6532,
-      "var_dia": -0.12,
-      "var_5_ruedas": -0.79,
-      "var_ytd": -4.9
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 6.6654,
+      "var_dia": 0.18,
+      "var_5_ruedas": -0.57,
+      "var_ytd": -4.73
     },
     {
       "grupo": "Monedas",
       "nombre": "USD/ARS",
       "ticker": "USDARS=X",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 1629.49,
-      "var_dia": 0.05,
-      "var_5_ruedas": 0.17,
-      "var_ytd": 12.26
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 1628.5,
+      "var_dia": -0.06,
+      "var_5_ruedas": 0.06,
+      "var_ytd": 12.19
     },
     {
       "grupo": "Cripto",
       "nombre": "Bitcoin",
       "ticker": "BTC-USD",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 49938.2,
-      "var_dia": 3.97,
-      "var_5_ruedas": 0.16,
-      "var_ytd": -42.93
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 49323.19,
+      "var_dia": -1.23,
+      "var_5_ruedas": 0.05,
+      "var_ytd": -43.64
     },
     {
       "grupo": "Cripto",
       "nombre": "Ether",
       "ticker": "ETH-USD",
       "unidad": "precio",
-      "fecha_cierre": "2026-12-30",
-      "ultimo": 1594.56,
-      "var_dia": 3.8,
-      "var_5_ruedas": 0.42,
-      "var_ytd": -46.26
+      "fecha_cierre": "2026-12-31",
+      "ultimo": 1597.61,
+      "var_dia": 0.19,
+      "var_5_ruedas": 1.24,
+      "var_ytd": -46.15
     }
   ]
 }
